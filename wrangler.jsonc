@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "saikou-neo-wiki",
+  "compatibility_date": "2026-11-28",
+  // A static site: no Worker script, only the built pages under dist/wiki.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  },
+  // workers.dev and preview URLs only. The saikou.tv routes come with go live.
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true
+  }
+}

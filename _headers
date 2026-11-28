@@ -1,0 +1,3 @@
+# Response headers for the Worker's static assets. Copied to dist/ by the build.
+/wiki/api/search
+  Content-Type: application/json; charset=utf-8
