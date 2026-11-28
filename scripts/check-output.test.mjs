@@ -24,7 +24,11 @@ function withFixture(files, fn) {
   }
 }
 
-const required = { 'wiki/api/search': '{}', 'wiki/404.html': '<p>Not found</p>' };
+const required = {
+  _headers: '',
+  'wiki/api/search': '{}',
+  'wiki/404.html': '<p>Not found</p>',
+};
 
 test('passes when every root link stays under /wiki', () => {
   withFixture({ ...required, 'wiki/index.html': '<a href="/wiki/x">x</a>' }, (dir) => {
@@ -48,7 +52,7 @@ test('flags a src outside /wiki', () => {
 });
 
 test('reports a missing search index', () => {
-  withFixture({ 'wiki/index.html': '<p>hi</p>', 'wiki/404.html': '' }, (dir) => {
+  withFixture({ _headers: '', 'wiki/index.html': '<p>hi</p>', 'wiki/404.html': '' }, (dir) => {
     assert.deepEqual(checkOutput(dir), ['missing search index: wiki/api/search']);
   });
 });
@@ -80,9 +84,27 @@ test('does not treat /wikifoo as inside /wiki', () => {
 });
 
 test('reports a missing 404 page', () => {
-  withFixture({ 'wiki/index.html': '', 'wiki/api/search': '{}' }, (dir) => {
+  withFixture({ _headers: '', 'wiki/index.html': '', 'wiki/api/search': '{}' }, (dir) => {
     assert.deepEqual(checkOutput(dir), ['missing 404 page: wiki/404.html']);
   });
+});
+
+test('reports a missing headers file', () => {
+  withFixture({ 'wiki/index.html': '', 'wiki/api/search': '{}', 'wiki/404.html': '' }, (dir) => {
+    assert.deepEqual(checkOutput(dir), ['missing headers file: _headers']);
+  });
+});
+
+test('flags leftover _not-found output', () => {
+  withFixture(
+    { ...required, 'wiki/index.html': '', 'wiki/_not-found.html': '', 'wiki/_not-found/x.txt': '' },
+    (dir) => {
+      assert.deepEqual(checkOutput(dir), [
+        'leftover output: wiki/_not-found',
+        'leftover output: wiki/_not-found.html',
+      ]);
+    },
+  );
 });
 
 test('reports a missing output folder without throwing', () => {
