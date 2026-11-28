@@ -12,9 +12,6 @@ concurrency:
   group: lighthouse-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-env:
-  LHCI: "@lhci/cli@0.16.1"
-
 jobs:
   lighthouse:
     name: Lighthouse
@@ -35,12 +32,12 @@ jobs:
       - name: Build
         run: npm run build
       - name: Run Lighthouse
-        run: npx --yes "$LHCI" autorun
+        run: npx --no-install lhci autorun
       # autorun still writes the reports when an assertion fails, so the
-      # summary shows the scores either way.
+      # summary and the job log show the scores either way.
       - name: Write summary
         if: ${{ !cancelled() }}
         run: |
           if [ -f .lighthouseci/manifest.json ]; then
-            node scripts/lighthouse-summary.mjs >> "$GITHUB_STEP_SUMMARY"
+            node scripts/lighthouse-summary.mjs | tee -a "$GITHUB_STEP_SUMMARY"
           fi

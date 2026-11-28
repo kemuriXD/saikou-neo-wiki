@@ -4,6 +4,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { argv, exit } from 'node:process';
+import { fontFiles } from './copy-fonts.mjs';
 
 const BASE = '/wiki';
 const REQUIRED = [
@@ -11,6 +12,8 @@ const REQUIRED = [
   ['404 page', 'wiki/404.html'],
   ['search index', 'wiki/api/search'],
   ['headers file', '_headers'],
+  // Copied by prebuild. Without them every page would request missing fonts.
+  ...fontFiles('node_modules').map((font) => ['font file', `wiki/fonts/${font.name}`]),
 ];
 const ATTR = /\s(?:href|src)\s*=\s*["']([^"']*)["']/g;
 

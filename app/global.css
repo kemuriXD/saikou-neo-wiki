@@ -1,3 +1,79 @@
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+
+/* Latin-only Geist from Fontsource. scripts/copy-fonts.mjs writes this file. */
+@import './fonts.generated.css';
+
+/* Saikou Neo colours. Light is the base set, dark overrides it under .dark. */
+@theme {
+  --color-fd-background: #f6f5f2;
+  --color-fd-foreground: #11121c;
+  --color-fd-muted: #eeece7;
+  --color-fd-muted-foreground: #5c5d68;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #11121c;
+  --color-fd-card: #fcfbf9;
+  --color-fd-card-foreground: #11121c;
+  --color-fd-border: #e2dfd8;
+  --color-fd-primary: #c50053;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #eeece7;
+  --color-fd-secondary-foreground: #11121c;
+  --color-fd-accent: #fce4ee;
+  --color-fd-accent-foreground: #c50053;
+  --color-fd-ring: #c50053;
+  --color-fd-overlay: hsla(0, 0%, 0%, 0.2);
+
+  /* Field and keycap edges. Borders are decorative, inputs need 3:1. */
+  --color-fd-input: #86847e;
+
+  /* Decorative use only. Text uses fd-primary: this pink fails AA on the light background. */
+  --color-brand-pink: #ff0080;
+
+  --radius-card: 16px;
+  --radius-pill: 999px;
+}
+
+/* Fumadocs defines these as static theme values, so .dark can override them too. */
+@theme static {
+  --color-fd-info: #0a6c86;
+  --color-fd-warning: #8a5a00;
+  --color-fd-error: #b42318;
+  --color-fd-success: #0b7a4b;
+  --color-fd-idea: #8a5a00;
+  --color-fd-diff-remove: rgba(200, 10, 100, 0.12);
+  --color-fd-diff-remove-symbol: rgb(230, 10, 100);
+  --color-fd-diff-add: rgba(14, 180, 100, 0.1);
+  --color-fd-diff-add-symbol: rgb(10, 200, 100);
+}
+
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+}
+
+.dark {
+  --color-fd-background: #07070b;
+  --color-fd-foreground: #ededf0;
+  --color-fd-muted: #0e0e14;
+  --color-fd-muted-foreground: #a3a3ad;
+  --color-fd-popover: #15151d;
+  --color-fd-popover-foreground: #ededf0;
+  --color-fd-card: #0e0e14;
+  --color-fd-card-foreground: #ededf0;
+  --color-fd-border: #26262e;
+  --color-fd-primary: #ff0080;
+  --color-fd-primary-foreground: #07070b;
+  --color-fd-secondary: #15151d;
+  --color-fd-secondary-foreground: #ededf0;
+  --color-fd-accent: #250619;
+  --color-fd-accent-foreground: #ff4ba8;
+  --color-fd-ring: #ff4ba8;
+  --color-fd-overlay: hsla(0, 0%, 0%, 0.5);
+  --color-fd-input: #63636f;
+  --color-fd-info: #3de0ff;
+  --color-fd-warning: #ffb547;
+  --color-fd-error: #ff6b6b;
+  --color-fd-success: #3ddc97;
+  --color-fd-idea: #ffb547;
+}
