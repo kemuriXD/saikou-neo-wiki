@@ -16,8 +16,19 @@ const streamProcessor = remark().use(remarkGfm).use(remarkRehype).use(rehypeWord
 const components: Partial<Components> = {
   ...defaultMdxComponents,
   pre: Pre,
-  img: 'img',
+  // Answers only link to pages on this site. Images and outside links are
+  // left out, so a crafted question can't put them under the site's name.
+  img: () => null,
+  a: SiteLink,
 };
+
+function SiteLink({ href, ...props }: ComponentProps<'a'>) {
+  const DefaultLink = defaultMdxComponents.a;
+  if (href?.startsWith('/') && !href.startsWith('//'))
+    return <DefaultLink href={href} {...props} />;
+  if (href?.startsWith('#')) return <DefaultLink href={href} {...props} />;
+  return <span>{props.children}</span>;
+}
 // code is highlighted once its block settles
 const liveComponents: Partial<Components> = { ...components, pre: LivePre };
 

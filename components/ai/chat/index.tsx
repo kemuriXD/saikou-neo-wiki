@@ -281,12 +281,23 @@ export function AIChatInput({ className }: { className?: string }) {
   const { chat, busy, send, inputRef } = useChatState();
   const t = useTranslations({ note: 'AI chat' });
   // This panel only loads in the browser, after the page, so the draft can be read at once.
-  const [input, setInput] = useState(() => localStorage.getItem(StorageKey) ?? '');
+  // Storage can throw in private windows, so a draft is only a nice extra.
+  const [input, setInput] = useState(() => {
+    try {
+      return localStorage.getItem(StorageKey) ?? '';
+    } catch {
+      return '';
+    }
+  });
   const text = input.trim();
 
   function update(value: string) {
     setInput(value);
-    localStorage.setItem(StorageKey, value);
+    try {
+      localStorage.setItem(StorageKey, value);
+    } catch {
+      // The draft just isn't kept.
+    }
   }
 
   useEffect(() => {

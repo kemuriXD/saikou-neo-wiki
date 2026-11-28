@@ -50,17 +50,59 @@ function isAllocationError(error: unknown) {
   return /\b4006\b|neuron|daily free allocation/i.test(text);
 }
 
+function hostOf(origin: string) {
+  // Sandboxed frames send "null", which isn't a URL.
+  try {
+    return new URL(origin).host;
+  } catch {
+    return null;
+  }
+}
+
+/** The body as text, or null once it passes the cap, without reading the rest. */
+async function readCapped(request: Request, cap: number) {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let text = '';
+  let size = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > cap) {
+      await reader.cancel();
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  return text + decoder.decode();
+}
+
+// One IPv6 home or phone network usually gets a whole /64, so the limit
+// counts the /64 rather than each address in it.
+function limitKey(ip: string) {
+  if (!ip.includes(':')) return ip;
+  const [head = '', tail = ''] = ip.split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const groups = ip.includes('::')
+    ? [...left, ...Array(8 - left.length - right.length).fill('0'), ...right]
+    : left;
+  return `${groups.slice(0, 4).join(':')}::/64`;
+}
+
 async function answer(request: Request, env: Env, url: URL) {
   if (request.method !== 'POST') return reply(405, MESSAGES.method, { allow: 'POST' });
 
   // Browsers send Origin on POST. A different site isn't allowed to use this endpoint.
   const origin = request.headers.get('origin');
-  if (origin && new URL(origin).host !== url.host) return reply(403, MESSAGES.site);
+  if (origin && hostOf(origin) !== url.host) return reply(403, MESSAGES.site);
 
   const length = Number(request.headers.get('content-length') ?? 0);
   if (length > MAX_BODY) return reply(413, MESSAGES.size);
-  const raw = await request.text();
-  if (raw.length > MAX_BODY) return reply(413, MESSAGES.size);
+  const raw = await readCapped(request, MAX_BODY);
+  if (raw === null) return reply(413, MESSAGES.size);
 
   let body: unknown;
   try {
@@ -71,7 +113,7 @@ async function answer(request: Request, env: Env, url: URL) {
   const read = readHistory(body);
   if (!read.ok) return reply(400, read.error);
 
-  const key = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  const key = limitKey(request.headers.get('cf-connecting-ip') ?? 'unknown');
   const { success } = await env.ASK_LIMIT.limit({ key });
   if (!success) return reply(429, MESSAGES.limited, { 'retry-after': '60' });
 

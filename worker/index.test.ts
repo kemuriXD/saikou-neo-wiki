@@ -130,3 +130,44 @@ test('an outage gets a 503 that points to search and hides the details', async (
   assert.match(text, /search/i);
   assert.doesNotMatch(text, /xyz/);
 });
+
+test('an Origin of null is refused, not a crash', async () => {
+  const { env, calls } = fakeEnv();
+  const response = await worker.fetch(ask(question, { headers: { origin: 'null' } }), env);
+  assert.equal(response.status, 403);
+  assert.equal(calls.ai.length, 0);
+});
+
+test('a large body without a length header is cut off', async () => {
+  const { env, calls } = fakeEnv();
+  const chunk = new TextEncoder().encode('x'.repeat(10_000));
+  let sent = 0;
+  const body = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      if (sent++ < 10) controller.enqueue(chunk);
+      else controller.close();
+    },
+  });
+  const request = new Request('https://wiki.example/wiki/api/chat', {
+    method: 'POST',
+    body,
+    duplex: 'half',
+  } as RequestInit);
+  const response = await worker.fetch(request, env);
+  assert.equal(response.status, 413);
+  assert.ok(sent < 10, `read ${sent} chunks`);
+  assert.equal(calls.ai.length, 0);
+});
+
+test('IPv6 visitors share a limit across their /64', async () => {
+  const { env, calls } = fakeEnv();
+  await worker.fetch(
+    ask(question, { headers: { 'cf-connecting-ip': '2001:db8:1:2:aaaa::1' } }),
+    env,
+  );
+  await worker.fetch(
+    ask(question, { headers: { 'cf-connecting-ip': '2001:db8:1:2:bbbb::9' } }),
+    env,
+  );
+  assert.deepEqual(calls.limitKeys, ['2001:db8:1:2::/64', '2001:db8:1:2::/64']);
+});
