@@ -11,7 +11,7 @@
     "build": "next build && node scripts/move-output.mjs && node scripts/check-output.mjs dist",
     "postinstall": "fumadocs-mdx",
     "lint": "eslint . --max-warnings=0",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write . --ignore-path .gitignore --ignore-path .git/info/exclude --ignore-path .prettierignore",
     "format:check": "prettier --check . --ignore-path .gitignore --ignore-path .git/info/exclude --ignore-path .prettierignore",
     "test": "node --test \"scripts/*.test.mjs\""
