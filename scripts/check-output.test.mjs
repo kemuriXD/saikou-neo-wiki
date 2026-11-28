@@ -95,6 +95,18 @@ test('reports a missing headers file', () => {
   });
 });
 
+test('flags leftover _not-found output', () => {
+  withFixture(
+    { ...required, 'wiki/index.html': '', 'wiki/_not-found.html': '', 'wiki/_not-found/x.txt': '' },
+    (dir) => {
+      assert.deepEqual(checkOutput(dir), [
+        'leftover output: wiki/_not-found',
+        'leftover output: wiki/_not-found.html',
+      ]);
+    },
+  );
+});
+
 test('reports a missing output folder without throwing', () => {
   const dir = join(tmpdir(), 'check-output-does-not-exist');
   assert.deepEqual(checkOutput(dir), [`missing output folder: ${dir}`]);

@@ -31,6 +31,12 @@ export function checkOutput(dir) {
   for (const [label, path] of REQUIRED) {
     if (!existsSync(join(dir, path))) problems.push(`missing ${label}: ${path}`);
   }
+  const wiki = join(dir, 'wiki');
+  if (existsSync(wiki)) {
+    for (const name of readdirSync(wiki).sort()) {
+      if (name.startsWith('_not-found')) problems.push(`leftover output: wiki/${name}`);
+    }
+  }
   for (const file of htmlFiles(dir)) {
     const html = readFileSync(file, 'utf8');
     for (const [, url] of html.matchAll(ATTR)) {
