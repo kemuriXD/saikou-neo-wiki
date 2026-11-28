@@ -1,4 +1,5 @@
-import { DocsBody, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsBody, DocsTitle } from 'fumadocs-ui/layouts/spacious/page';
+import { DocsPage } from '@/components/docs-page';
 import Link from 'next/link';
 
 export default function NotFound() {

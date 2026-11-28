@@ -1,4 +1,5 @@
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/spacious/page';
+import { DocsPage } from '@/components/docs-page';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { source } from '@/lib/source';
