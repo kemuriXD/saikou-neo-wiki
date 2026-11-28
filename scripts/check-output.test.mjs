@@ -29,8 +29,14 @@ const fonts = Object.fromEntries(
   fontFiles('node_modules').map((font) => [`wiki/fonts/${font.name}`, 'font']),
 );
 const missingFont = Object.keys(fonts)[0];
+const markdown = {
+  'wiki/llms.txt': '# Index',
+  'wiki/llms-full.txt': '# Pages',
+  'wiki/index.md': '# Home',
+};
 const required = {
   _headers: '',
+  ...markdown,
   'wiki/api/search': '{}',
   'wiki/404.html': '<p>Not found</p>',
   ...fonts,
@@ -59,7 +65,7 @@ test('flags a src outside /wiki', () => {
 
 test('reports a missing search index', () => {
   withFixture(
-    { _headers: '', ...fonts, 'wiki/index.html': '<p>hi</p>', 'wiki/404.html': '' },
+    { _headers: '', ...fonts, ...markdown, 'wiki/index.html': '<p>hi</p>', 'wiki/404.html': '' },
     (dir) => {
       assert.deepEqual(checkOutput(dir), ['missing search index: wiki/api/search']);
     },
@@ -93,13 +99,22 @@ test('does not treat /wikifoo as inside /wiki', () => {
 });
 
 test('reports a missing 404 page', () => {
-  withFixture({ _headers: '', ...fonts, 'wiki/index.html': '', 'wiki/api/search': '{}' }, (dir) => {
-    assert.deepEqual(checkOutput(dir), ['missing 404 page: wiki/404.html']);
-  });
+  withFixture(
+    { _headers: '', ...fonts, ...markdown, 'wiki/index.html': '', 'wiki/api/search': '{}' },
+    (dir) => {
+      assert.deepEqual(checkOutput(dir), ['missing 404 page: wiki/404.html']);
+    },
+  );
 });
 
 test('reports a missing headers file', () => {
-  const files = { ...fonts, 'wiki/index.html': '', 'wiki/api/search': '{}', 'wiki/404.html': '' };
+  const files = {
+    ...fonts,
+    ...markdown,
+    'wiki/index.html': '',
+    'wiki/api/search': '{}',
+    'wiki/404.html': '',
+  };
   withFixture(files, (dir) => {
     assert.deepEqual(checkOutput(dir), ['missing headers file: _headers']);
   });
@@ -127,5 +142,23 @@ test('reports a missing font file', () => {
   delete files[missingFont];
   withFixture(files, (dir) => {
     assert.deepEqual(checkOutput(dir), [`missing font file: ${missingFont}`]);
+  });
+});
+
+test('reports missing Markdown files', () => {
+  const files = { ...required, 'wiki/index.html': '<p>hi</p>' };
+  for (const path of Object.keys(markdown)) delete files[path];
+  withFixture(files, (dir) => {
+    assert.deepEqual(checkOutput(dir), [
+      'missing page index: wiki/llms.txt',
+      'missing full text: wiki/llms-full.txt',
+      'missing home page Markdown: wiki/index.md',
+    ]);
+  });
+});
+
+test('flags a Markdown folder that was not moved up', () => {
+  withFixture({ ...required, 'wiki/index.html': '', 'wiki/md/index.md': '' }, (dir) => {
+    assert.deepEqual(checkOutput(dir), ['leftover output: wiki/md']);
   });
 });
