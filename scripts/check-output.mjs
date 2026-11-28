@@ -1,7 +1,8 @@
 // Checks the static build before it ships. The site is served under /wiki,
 // so any root link outside it would break, and search needs its index file.
 // The Markdown copies of the pages are built under /wiki/md and moved up.
-// The _headers file gives the extensionless search index a JSON type.
+// The chat reads the page text file. The _headers file gives these
+// extensionless files a JSON type.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { argv, exit } from 'node:process';
@@ -12,6 +13,7 @@ const REQUIRED = [
   ['home page', 'wiki/index.html'],
   ['404 page', 'wiki/404.html'],
   ['search index', 'wiki/api/search'],
+  ['Ask AI page text', 'wiki/api/ask-context'],
   ['headers file', '_headers'],
   ['page index', 'wiki/llms.txt'],
   ['full text', 'wiki/llms-full.txt'],

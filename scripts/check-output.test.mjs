@@ -38,6 +38,7 @@ const required = {
   _headers: '',
   ...markdown,
   'wiki/api/search': '{}',
+  'wiki/api/ask-context': '[]',
   'wiki/404.html': '<p>Not found</p>',
   ...fonts,
 };
@@ -65,11 +66,26 @@ test('flags a src outside /wiki', () => {
 
 test('reports a missing search index', () => {
   withFixture(
-    { _headers: '', ...fonts, ...markdown, 'wiki/index.html': '<p>hi</p>', 'wiki/404.html': '' },
+    {
+      _headers: '',
+      ...fonts,
+      ...markdown,
+      'wiki/index.html': '<p>hi</p>',
+      'wiki/404.html': '',
+      'wiki/api/ask-context': '[]',
+    },
     (dir) => {
       assert.deepEqual(checkOutput(dir), ['missing search index: wiki/api/search']);
     },
   );
+});
+
+test('reports a missing Ask AI page text file', () => {
+  const files = { ...required, 'wiki/index.html': '' };
+  delete files['wiki/api/ask-context'];
+  withFixture(files, (dir) => {
+    assert.deepEqual(checkOutput(dir), ['missing Ask AI page text: wiki/api/ask-context']);
+  });
 });
 
 test('reports a missing home page', () => {
@@ -100,7 +116,14 @@ test('does not treat /wikifoo as inside /wiki', () => {
 
 test('reports a missing 404 page', () => {
   withFixture(
-    { _headers: '', ...fonts, ...markdown, 'wiki/index.html': '', 'wiki/api/search': '{}' },
+    {
+      _headers: '',
+      ...fonts,
+      ...markdown,
+      'wiki/index.html': '',
+      'wiki/api/search': '{}',
+      'wiki/api/ask-context': '[]',
+    },
     (dir) => {
       assert.deepEqual(checkOutput(dir), ['missing 404 page: wiki/404.html']);
     },
@@ -113,6 +136,7 @@ test('reports a missing headers file', () => {
     ...markdown,
     'wiki/index.html': '',
     'wiki/api/search': '{}',
+    'wiki/api/ask-context': '[]',
     'wiki/404.html': '',
   };
   withFixture(files, (dir) => {
