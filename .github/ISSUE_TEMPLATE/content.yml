@@ -1,0 +1,26 @@
+name: Content
+description: A new or changed help page, guide or image.
+labels: [content]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What a reader can do after reading this
+      description: One or two sentences, from the reader's side.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Done when
+      description: Two to five checks that can be ticked off.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Related issues, app screens or anything it depends on.

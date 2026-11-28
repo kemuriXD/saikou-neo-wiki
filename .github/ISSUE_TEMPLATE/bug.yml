@@ -1,0 +1,36 @@
+name: Bug
+description: Something on the help site is wrong or out of date.
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      description: The link to the page, or its title.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: What you saw, such as a broken link, a wrong step or something that does not display properly.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      description: For example Pixel 7, Chrome.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots or anything that helps. Remove personal details first.
