@@ -2,12 +2,31 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "saikou-neo-wiki",
   "compatibility_date": "2026-11-28",
-  // A static site: no Worker script, only the built pages under dist/wiki.
+  // The built pages under dist/wiki are static files. The Worker script only runs
+  // for chat questions, so page views stay free static requests.
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "drop-trailing-slash"
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/wiki/api/chat"]
   },
+  // The hosted model answers the questions. On the Workers Free plan, use past the free
+  // daily allocation fails instead of being billed, and the panel points to search.
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
+  // Five questions a minute from each visitor. The namespace is a number we pick,
+  // not an account ID.
+  "ratelimits": [
+    {
+      "name": "ASK_LIMIT",
+      "namespace_id": "2601",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
   // workers.dev only, with no preview URLs. The saikou.tv routes come with go live.
   "workers_dev": true,
   "preview_urls": false,

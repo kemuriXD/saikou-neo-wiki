@@ -1,9 +1,9 @@
 import './global.css';
 import { Banner } from 'fumadocs-ui/components/banner';
-import { DocsLayout } from 'fumadocs-ui/layouts/spacious';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { preload } from 'react-dom';
+import { DocsLayout } from '@/components/docs-layout';
 import { Provider } from '@/components/provider';
 import { geistFontUrl } from '@/lib/fonts.generated';
 import { baseOptions } from '@/lib/layout.shared';
