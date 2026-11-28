@@ -11,6 +11,9 @@
   // workers.dev and preview URLs only. The saikou.tv routes come with go live.
   "workers_dev": true,
   "preview_urls": true,
+  // Branch builds run `wrangler preview`, which needs this block. Previews
+  // share the top-level assets settings.
+  "previews": {},
   "observability": {
     "enabled": true
   }
