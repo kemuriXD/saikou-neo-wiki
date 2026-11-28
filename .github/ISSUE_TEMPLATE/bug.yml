@@ -1,34 +1,36 @@
 name: Bug
-description: Something in the app is broken.
+description: Something on the help site is wrong or out of date.
 labels: [bug]
 body:
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      description: The link to the page, or its title.
+    validations:
+      required: true
   - type: textarea
     id: what
     attributes:
-      label: What happened
-      description: What you did, what you expected and what you saw instead.
+      label: What is wrong
+      description: What you saw, such as a broken link, a wrong step or something that does not display properly.
     validations:
       required: true
   - type: textarea
-    id: steps
+    id: expected
     attributes:
-      label: Steps to reproduce
-      description: Start from opening the app. Include remote button presses on TV.
-      placeholder: |
-        1. Open Home
-        2. Press Down twice, then OK
-        3. ...
+      label: What you expected
     validations:
       required: true
   - type: input
-    id: build
+    id: device
     attributes:
-      label: Build and device
-      description: App version or PR number, channel, and device (for example Fire TV Stick 4K Max).
+      label: Device and browser
+      description: For example Pixel 7, Chrome.
     validations:
       required: true
   - type: textarea
     id: extra
     attributes:
       label: Anything else
-      description: Screenshots, logs or how often it happens. Remove account details first.
+      description: Screenshots or anything that helps. Remove personal details first.
