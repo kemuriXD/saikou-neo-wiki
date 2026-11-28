@@ -68,10 +68,6 @@
   /* The brand pink is the same in both themes. */
   --color-brand-pink: #ff0080;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
   --radius-card: 16px;
   --radius-pill: 999px;
 }

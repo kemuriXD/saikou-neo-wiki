@@ -24,10 +24,20 @@ function withFixture(files, fn) {
   }
 }
 
+const fonts = Object.fromEntries(
+  [
+    'geist-latin-400-normal',
+    'geist-latin-500-normal',
+    'geist-latin-600-normal',
+    'geist-latin-700-normal',
+    'geist-mono-latin-500-normal',
+  ].map((name) => [`wiki/fonts/${name}.woff2`, 'font']),
+);
 const required = {
   _headers: '',
   'wiki/api/search': '{}',
   'wiki/404.html': '<p>Not found</p>',
+  ...fonts,
 };
 
 test('passes when every root link stays under /wiki', () => {
@@ -52,9 +62,12 @@ test('flags a src outside /wiki', () => {
 });
 
 test('reports a missing search index', () => {
-  withFixture({ _headers: '', 'wiki/index.html': '<p>hi</p>', 'wiki/404.html': '' }, (dir) => {
-    assert.deepEqual(checkOutput(dir), ['missing search index: wiki/api/search']);
-  });
+  withFixture(
+    { _headers: '', ...fonts, 'wiki/index.html': '<p>hi</p>', 'wiki/404.html': '' },
+    (dir) => {
+      assert.deepEqual(checkOutput(dir), ['missing search index: wiki/api/search']);
+    },
+  );
 });
 
 test('reports a missing home page', () => {
@@ -84,13 +97,14 @@ test('does not treat /wikifoo as inside /wiki', () => {
 });
 
 test('reports a missing 404 page', () => {
-  withFixture({ _headers: '', 'wiki/index.html': '', 'wiki/api/search': '{}' }, (dir) => {
+  withFixture({ _headers: '', ...fonts, 'wiki/index.html': '', 'wiki/api/search': '{}' }, (dir) => {
     assert.deepEqual(checkOutput(dir), ['missing 404 page: wiki/404.html']);
   });
 });
 
 test('reports a missing headers file', () => {
-  withFixture({ 'wiki/index.html': '', 'wiki/api/search': '{}', 'wiki/404.html': '' }, (dir) => {
+  const files = { ...fonts, 'wiki/index.html': '', 'wiki/api/search': '{}', 'wiki/404.html': '' };
+  withFixture(files, (dir) => {
     assert.deepEqual(checkOutput(dir), ['missing headers file: _headers']);
   });
 });
@@ -110,4 +124,14 @@ test('flags leftover _not-found output', () => {
 test('reports a missing output folder without throwing', () => {
   const dir = join(tmpdir(), 'check-output-does-not-exist');
   assert.deepEqual(checkOutput(dir), [`missing output folder: ${dir}`]);
+});
+
+test('reports a missing font file', () => {
+  const files = { ...required, 'wiki/index.html': '<p>hi</p>' };
+  delete files['wiki/fonts/geist-latin-700-normal.woff2'];
+  withFixture(files, (dir) => {
+    assert.deepEqual(checkOutput(dir), [
+      'missing font file: wiki/fonts/geist-latin-700-normal.woff2',
+    ]);
+  });
 });
