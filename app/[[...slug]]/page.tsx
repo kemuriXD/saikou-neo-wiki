@@ -1,5 +1,7 @@
 import { DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/spacious/page';
 import { DocsPage } from '@/components/docs-page';
+import { PageActions } from '@/components/page-actions';
+import { markdownUrl } from '@/lib/llms';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { source } from '@/lib/source';
@@ -15,7 +17,8 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
   return (
     <DocsPage toc={page.data.toc}>
       <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription>{page.data.description}</DocsDescription>
+      <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
+      <PageActions markdownUrl={markdownUrl(page.url)} />
       <DocsBody>
         <MDX components={getMDXComponents()} />
       </DocsBody>
@@ -35,5 +38,7 @@ export async function generateMetadata(props: PageProps<'/[[...slug]]'>): Promis
   return {
     title: page.data.title,
     description: page.data.description,
+    // Metadata URLs don't get Next's basePath, so /wiki is spelled out.
+    alternates: { types: { 'text/markdown': `/wiki${markdownUrl(page.url)}` } },
   };
 }

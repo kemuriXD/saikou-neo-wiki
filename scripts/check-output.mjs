@@ -1,5 +1,6 @@
 // Checks the static build before it ships. The site is served under /wiki,
 // so any root link outside it would break, and search needs its index file.
+// The Markdown copies of the pages are built under /wiki/md and moved up.
 // The _headers file gives the extensionless search index a JSON type.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -12,6 +13,9 @@ const REQUIRED = [
   ['404 page', 'wiki/404.html'],
   ['search index', 'wiki/api/search'],
   ['headers file', '_headers'],
+  ['page index', 'wiki/llms.txt'],
+  ['full text', 'wiki/llms-full.txt'],
+  ['home page Markdown', 'wiki/index.md'],
   // Copied by prebuild. Without them every page would request missing fonts.
   ...fontFiles('node_modules').map((font) => ['font file', `wiki/fonts/${font.name}`]),
 ];
@@ -37,7 +41,9 @@ export function checkOutput(dir) {
   const wiki = join(dir, 'wiki');
   if (existsSync(wiki)) {
     for (const name of readdirSync(wiki).sort()) {
-      if (name.startsWith('_not-found')) problems.push(`leftover output: wiki/${name}`);
+      if (name.startsWith('_not-found') || name === 'md') {
+        problems.push(`leftover output: wiki/${name}`);
+      }
     }
   }
   for (const file of htmlFiles(dir)) {
