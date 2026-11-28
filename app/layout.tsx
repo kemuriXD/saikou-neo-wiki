@@ -3,7 +3,6 @@ import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import StaticSearchDialog from '@/components/search';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 
@@ -16,7 +15,8 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
-        <RootProvider search={{ SearchDialog: StaticSearchDialog }}>
+        {/* The search client doesn't add Next's basePath, so the index URL is spelled out. */}
+        <RootProvider search={{ options: { type: 'static', api: '/wiki/api/search' } }}>
           <DocsLayout {...baseOptions()} tree={source.getPageTree()}>
             {children}
           </DocsLayout>

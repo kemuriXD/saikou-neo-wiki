@@ -24,16 +24,16 @@ function withFixture(files, fn) {
   }
 }
 
-const search = { 'wiki/api/search': '{}' };
+const required = { 'wiki/api/search': '{}', 'wiki/404.html': '<p>Not found</p>' };
 
 test('passes when every root link stays under /wiki', () => {
-  withFixture({ ...search, 'wiki/index.html': '<a href="/wiki/x">x</a>' }, (dir) => {
+  withFixture({ ...required, 'wiki/index.html': '<a href="/wiki/x">x</a>' }, (dir) => {
     assert.deepEqual(checkOutput(dir), []);
   });
 });
 
 test('flags a root link outside /wiki', () => {
-  withFixture({ ...search, 'wiki/index.html': '<a href="/get-started">go</a>' }, (dir) => {
+  withFixture({ ...required, 'wiki/index.html': '<a href="/get-started">go</a>' }, (dir) => {
     const problems = checkOutput(dir);
     assert.equal(problems.length, 1);
     assert.match(problems[0], /wiki[\\/]index\.html/);
@@ -42,19 +42,19 @@ test('flags a root link outside /wiki', () => {
 });
 
 test('flags a src outside /wiki', () => {
-  withFixture({ ...search, 'wiki/index.html': '<script src="/_next/a.js"></script>' }, (dir) => {
+  withFixture({ ...required, 'wiki/index.html': '<script src="/_next/a.js"></script>' }, (dir) => {
     assert.equal(checkOutput(dir).length, 1);
   });
 });
 
 test('reports a missing search index', () => {
-  withFixture({ 'wiki/index.html': '<p>hi</p>' }, (dir) => {
+  withFixture({ 'wiki/index.html': '<p>hi</p>', 'wiki/404.html': '' }, (dir) => {
     assert.deepEqual(checkOutput(dir), ['missing search index: wiki/api/search']);
   });
 });
 
 test('reports a missing home page', () => {
-  withFixture(search, (dir) => {
+  withFixture(required, (dir) => {
     assert.deepEqual(checkOutput(dir), ['missing home page: wiki/index.html']);
   });
 });
@@ -62,7 +62,7 @@ test('reports a missing home page', () => {
 test('allows external, fragment and /wiki links', () => {
   withFixture(
     {
-      ...search,
+      ...required,
       'wiki/index.html':
         '<a href="https://example.com/">e</a><a href="#a">f</a><a href="/wiki">w</a>' +
         '<a href="//cdn.example.com/x">p</a>',
@@ -74,7 +74,18 @@ test('allows external, fragment and /wiki links', () => {
 });
 
 test('does not treat /wikifoo as inside /wiki', () => {
-  withFixture({ ...search, 'wiki/index.html': '<a href="/wikifoo">x</a>' }, (dir) => {
+  withFixture({ ...required, 'wiki/index.html': '<a href="/wikifoo">x</a>' }, (dir) => {
     assert.equal(checkOutput(dir).length, 1);
   });
+});
+
+test('reports a missing 404 page', () => {
+  withFixture({ 'wiki/index.html': '', 'wiki/api/search': '{}' }, (dir) => {
+    assert.deepEqual(checkOutput(dir), ['missing 404 page: wiki/404.html']);
+  });
+});
+
+test('reports a missing output folder without throwing', () => {
+  const dir = join(tmpdir(), 'check-output-does-not-exist');
+  assert.deepEqual(checkOutput(dir), [`missing output folder: ${dir}`]);
 });

@@ -3,9 +3,13 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { argv, exit } from 'node:process';
-import { fileURLToPath } from 'node:url';
 
 const BASE = '/wiki';
+const REQUIRED = [
+  ['home page', 'wiki/index.html'],
+  ['404 page', 'wiki/404.html'],
+  ['search index', 'wiki/api/search'],
+];
 const ATTR = /\s(?:href|src)\s*=\s*["']([^"']*)["']/g;
 
 function htmlFiles(dir) {
@@ -20,12 +24,10 @@ function outsideBase(url) {
 }
 
 export function checkOutput(dir) {
+  if (!existsSync(dir)) return [`missing output folder: ${dir}`];
   const problems = [];
-  if (!existsSync(join(dir, 'wiki/index.html'))) {
-    problems.push('missing home page: wiki/index.html');
-  }
-  if (!existsSync(join(dir, 'wiki/api/search'))) {
-    problems.push('missing search index: wiki/api/search');
+  for (const [label, path] of REQUIRED) {
+    if (!existsSync(join(dir, path))) problems.push(`missing ${label}: ${path}`);
   }
   for (const file of htmlFiles(dir)) {
     const html = readFileSync(file, 'utf8');
@@ -38,7 +40,7 @@ export function checkOutput(dir) {
   return problems;
 }
 
-if (argv[1] === fileURLToPath(import.meta.url)) {
+if (import.meta.main) {
   const problems = checkOutput(argv[2] ?? 'dist');
   for (const problem of problems) console.error(problem);
   exit(problems.length ? 1 : 0);
