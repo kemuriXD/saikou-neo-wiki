@@ -55,3 +55,13 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # typescript-eslint, used by Next's lint config, doesn't support
+      # TypeScript 7 yet. Drop this once it does.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
+      # Keep the Node types on the Node version in .nvmrc.
+      - dependency-name: "@types/node"
+        update-types:
+          - version-update:semver-major
