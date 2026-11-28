@@ -31,7 +31,26 @@ updates:
     commit-message:
       prefix: build
       include: scope
+    # Separate groups, so one failing bump can't hold back unrelated ones.
     groups:
+      fonts:
+        patterns:
+          - "@fontsource*"
+        update-types:
+          - minor
+          - patch
+      framework:
+        patterns:
+          - "fumadocs-*"
+          - "next"
+          - "eslint-config-next"
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+        update-types:
+          - minor
+          - patch
       npm-compatible-updates:
         update-types:
           - minor

@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { preload } from 'react-dom';
 import { SiteFooter } from '@/components/footer';
+import { geistFontUrl } from '@/lib/fonts.generated';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 
@@ -32,7 +33,7 @@ const gridTemplate = `"sidebar sidebar header toc toc"
 
 export default function Layout({ children }: { children: ReactNode }) {
   // Only the Geist file is preloaded. Geist Mono loads when it's used.
-  preload('/wiki/fonts/geist-latin-wght-normal-5.3.0.woff2', {
+  preload(geistFontUrl, {
     as: 'font',
     type: 'font/woff2',
     crossOrigin: 'anonymous',

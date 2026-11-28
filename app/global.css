@@ -1,24 +1,8 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/preset.css';
 
-/* Latin-only Geist from Fontsource. scripts/copy-fonts.mjs copies the files to
-   public/fonts/ with the package version in the name. One variable file covers
-   every Geist weight. */
-@font-face {
-  font-family: 'Geist';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('/wiki/fonts/geist-latin-wght-normal-5.3.0.woff2') format('woff2-variations');
-}
-
-@font-face {
-  font-family: 'Geist Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/wiki/fonts/geist-mono-latin-500-normal-5.3.0.woff2') format('woff2');
-}
+/* Latin-only Geist from Fontsource. scripts/copy-fonts.mjs writes this file. */
+@import './fonts.generated.css';
 
 /* Saikou Neo colours. Light is the base set, dark overrides it under .dark. */
 @theme {
@@ -43,7 +27,7 @@
   /* Field and keycap edges. Borders are decorative, inputs need 3:1. */
   --color-fd-input: #86847e;
 
-  /* The brand pink is the same in both themes. */
+  /* Decorative use only. Text uses fd-primary: this pink fails AA on the light background. */
   --color-brand-pink: #ff0080;
 
   --radius-card: 16px;

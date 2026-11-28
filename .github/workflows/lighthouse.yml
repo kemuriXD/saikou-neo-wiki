@@ -12,9 +12,6 @@ concurrency:
   group: lighthouse-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-env:
-  LHCI: "@lhci/cli@0.16.1"
-
 jobs:
   lighthouse:
     name: Lighthouse
@@ -35,7 +32,7 @@ jobs:
       - name: Build
         run: npm run build
       - name: Run Lighthouse
-        run: npx --yes "$LHCI" autorun
+        run: npx --no-install lhci autorun
       # autorun still writes the reports when an assertion fails, so the
       # summary and the job log show the scores either way.
       - name: Write summary

@@ -10,3 +10,5 @@ tmp/
 next-env.d.ts
 *.tsbuildinfo
 public/fonts/
+app/fonts.generated.css
+lib/fonts.generated.ts
