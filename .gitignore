@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+dist/
+.source/
+.wrangler/
+.lighthouseci/
+tmp/
+*.log
+next-env.d.ts
