@@ -11,10 +11,7 @@ npm run dev
 
 ## Deploy
 
-The site runs on a Cloudflare Worker named `saikou-neo-wiki` that serves the built files in `dist/`. Workers Builds deploys it:
-
-- A push to `main` builds the site and runs `wrangler deploy`.
-- Every other branch uploads a preview version, and the pull request gets a link to it.
+The site runs on a Cloudflare Worker named `saikou-neo-wiki` that serves the built files in `dist/`. Workers Builds deploys it: each merge to `main` builds the site and runs `wrangler deploy`. Other branches are not deployed, so check a change locally before merging. Run `npm run dev` and open `http://localhost:3000/wiki`.
 
 Until the site goes live on saikou.tv, it is only on its workers.dev address. To deploy by hand, sign in with `npx wrangler login`, then run:
 
