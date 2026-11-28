@@ -37,10 +37,10 @@ jobs:
       - name: Run Lighthouse
         run: npx --yes "$LHCI" autorun
       # autorun still writes the reports when an assertion fails, so the
-      # summary shows the scores either way.
+      # summary and the job log show the scores either way.
       - name: Write summary
         if: ${{ !cancelled() }}
         run: |
           if [ -f .lighthouseci/manifest.json ]; then
-            node scripts/lighthouse-summary.mjs >> "$GITHUB_STEP_SUMMARY"
+            node scripts/lighthouse-summary.mjs | tee -a "$GITHUB_STEP_SUMMARY"
           fi

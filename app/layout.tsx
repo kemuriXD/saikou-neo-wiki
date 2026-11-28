@@ -31,8 +31,8 @@ const gridTemplate = `"sidebar sidebar header toc toc"
 "sidebar sidebar footer footer ." / minmax(min-content, 1fr) var(--fd-sidebar-col) minmax(0, calc(var(--fd-layout-width,97rem) - var(--fd-sidebar-width) - var(--fd-toc-width))) var(--fd-toc-width) minmax(min-content, 1fr)`;
 
 export default function Layout({ children }: { children: ReactNode }) {
-  // Only the body weight is preloaded. The other weights load when used.
-  preload('/wiki/fonts/geist-latin-400-normal.woff2', {
+  // Only the Geist file is preloaded. Geist Mono loads when it's used.
+  preload('/wiki/fonts/geist-latin-wght-normal-5.3.0.woff2', {
     as: 'font',
     type: 'font/woff2',
     crossOrigin: 'anonymous',

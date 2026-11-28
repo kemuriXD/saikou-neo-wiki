@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { checkOutput } from './check-output.mjs';
+import { fontFiles } from './copy-fonts.mjs';
 
 function fixture(files) {
   const dir = mkdtempSync(join(tmpdir(), 'check-output-'));
@@ -25,14 +26,9 @@ function withFixture(files, fn) {
 }
 
 const fonts = Object.fromEntries(
-  [
-    'geist-latin-400-normal',
-    'geist-latin-500-normal',
-    'geist-latin-600-normal',
-    'geist-latin-700-normal',
-    'geist-mono-latin-500-normal',
-  ].map((name) => [`wiki/fonts/${name}.woff2`, 'font']),
+  fontFiles('node_modules').map((font) => [`wiki/fonts/${font.name}`, 'font']),
 );
+const missingFont = Object.keys(fonts)[0];
 const required = {
   _headers: '',
   'wiki/api/search': '{}',
@@ -128,10 +124,8 @@ test('reports a missing output folder without throwing', () => {
 
 test('reports a missing font file', () => {
   const files = { ...required, 'wiki/index.html': '<p>hi</p>' };
-  delete files['wiki/fonts/geist-latin-700-normal.woff2'];
+  delete files[missingFont];
   withFixture(files, (dir) => {
-    assert.deepEqual(checkOutput(dir), [
-      'missing font file: wiki/fonts/geist-latin-700-normal.woff2',
-    ]);
+    assert.deepEqual(checkOutput(dir), [`missing font file: ${missingFont}`]);
   });
 });

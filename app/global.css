@@ -1,37 +1,15 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/preset.css';
 
-/* Latin-only Geist from Fontsource. scripts/copy-fonts.mjs puts the files in public/fonts/. */
+/* Latin-only Geist from Fontsource. scripts/copy-fonts.mjs copies the files to
+   public/fonts/ with the package version in the name. One variable file covers
+   every Geist weight. */
 @font-face {
   font-family: 'Geist';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/wiki/fonts/geist-latin-400-normal.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Geist';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/wiki/fonts/geist-latin-500-normal.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Geist';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/wiki/fonts/geist-latin-600-normal.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Geist';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/wiki/fonts/geist-latin-700-normal.woff2') format('woff2');
+  src: url('/wiki/fonts/geist-latin-wght-normal-5.3.0.woff2') format('woff2-variations');
 }
 
 @font-face {
@@ -39,7 +17,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('/wiki/fonts/geist-mono-latin-500-normal.woff2') format('woff2');
+  src: url('/wiki/fonts/geist-mono-latin-500-normal-5.3.0.woff2') format('woff2');
 }
 
 /* Saikou Neo colours. Light is the base set, dark overrides it under .dark. */
