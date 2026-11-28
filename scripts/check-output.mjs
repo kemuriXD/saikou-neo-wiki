@@ -1,0 +1,47 @@
+// Checks the static build before it ships. The site is served under /wiki,
+// so any root link outside it would break, and search needs its index file.
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { argv, exit } from 'node:process';
+
+const BASE = '/wiki';
+const REQUIRED = [
+  ['home page', 'wiki/index.html'],
+  ['404 page', 'wiki/404.html'],
+  ['search index', 'wiki/api/search'],
+];
+const ATTR = /\s(?:href|src)\s*=\s*["']([^"']*)["']/g;
+
+function htmlFiles(dir) {
+  return readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.html'))
+    .map((entry) => join(entry.parentPath, entry.name));
+}
+
+function outsideBase(url) {
+  if (!url.startsWith('/') || url.startsWith('//')) return false;
+  return !(url === BASE || /^\/wiki[/?#]/.test(url));
+}
+
+export function checkOutput(dir) {
+  if (!existsSync(dir)) return [`missing output folder: ${dir}`];
+  const problems = [];
+  for (const [label, path] of REQUIRED) {
+    if (!existsSync(join(dir, path))) problems.push(`missing ${label}: ${path}`);
+  }
+  for (const file of htmlFiles(dir)) {
+    const html = readFileSync(file, 'utf8');
+    for (const [, url] of html.matchAll(ATTR)) {
+      if (outsideBase(url)) {
+        problems.push(`${relative(dir, file)}: link outside ${BASE}: ${url}`);
+      }
+    }
+  }
+  return problems;
+}
+
+if (import.meta.main) {
+  const problems = checkOutput(argv[2] ?? 'dist');
+  for (const problem of problems) console.error(problem);
+  exit(problems.length ? 1 : 0);
+}
