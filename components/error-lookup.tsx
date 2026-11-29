@@ -1,26 +1,37 @@
 'use client';
 
-import { Search, X } from 'lucide-react';
+import { ChevronRight, CircleX, Search, X } from 'lucide-react';
 import { useDeferredValue, useId, useMemo, useRef, useState } from 'react';
 import { filterMessages } from '@/lib/error-lookup/filter';
-import { appMessages, type App, type AppMessage } from '@/lib/error-lookup/messages';
+import { appMessages, messageGroups, type AppMessage } from '@/lib/error-lookup/messages';
 import { messageParts } from '@/lib/error-lookup/parts';
 
-const appNames: Record<App, string> = { tv: 'TV', phone: 'Phone' };
-
-function countText(shown: number, total: number) {
-  if (shown === total) return `${total} messages`;
-  if (shown === 0) return 'No messages match';
-  return `${shown} of ${total} messages match`;
+function countText(shown: number, query: string) {
+  const typed = query.trim();
+  if (!typed) return `${shown} messages`;
+  if (shown === 0) return `No messages match "${typed}"`;
+  return `${shown} ${shown === 1 ? 'message matches' : 'messages match'} "${typed}"`;
 }
 
-/** A searchable list of the app's error messages, what each means and what to do. */
+/**
+ * A searchable list of the app's error messages. Each result opens to show
+ * what it means and what to do.
+ */
 export function ErrorLookup() {
   const [query, setQuery] = useState('');
   const shownQuery = useDeferredValue(query);
   const results = useMemo(() => filterMessages(appMessages, shownQuery), [shownQuery]);
+  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
   const input = useRef<HTMLInputElement>(null);
   const id = useId();
+
+  const toggle = (message: string) =>
+    setOpen((current) => {
+      const next = new Set(current);
+      if (next.has(message)) next.delete(message);
+      else next.add(message);
+      return next;
+    });
 
   const clear = () => {
     setQuery('');
@@ -28,14 +39,16 @@ export function ErrorLookup() {
   };
 
   return (
-    <section aria-labelledby={`${id}-label`} className="not-prose my-6">
-      <label id={`${id}-label`} htmlFor={`${id}-input`} className="text-sm font-medium">
+    <section aria-labelledby={`${id}-label`} className="not-prose my-8 flex flex-col gap-3">
+      <label id={`${id}-label`} htmlFor={`${id}-input`} className="sr-only">
         Search error messages
       </label>
-      <div className="relative mt-2">
+      <div className="flex items-center gap-2.5 rounded-[10px] border-2 border-fd-border bg-fd-background px-3.5 py-[11px] focus-within:border-fd-ring">
         <Search
           aria-hidden
-          className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-fd-muted-foreground"
+          absoluteStrokeWidth
+          strokeWidth={1.75}
+          className="size-[18px] shrink-0 text-fd-muted-foreground"
         />
         <input
           ref={input}
@@ -46,7 +59,7 @@ export function ErrorLookup() {
           autoComplete="off"
           spellCheck={false}
           value={query}
-          placeholder="Type part of the message"
+          placeholder="Search error messages"
           aria-describedby={`${id}-count`}
           aria-controls={`${id}-list`}
           onChange={(event) => setQuery(event.target.value)}
@@ -56,16 +69,16 @@ export function ErrorLookup() {
               setQuery('');
             }
           }}
-          className="w-full rounded-lg border border-fd-input bg-fd-background py-2.5 ps-9 pe-10 text-base text-fd-foreground placeholder:text-fd-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring sm:text-sm"
+          className="min-w-0 flex-1 bg-transparent text-base leading-[26px] text-fd-foreground outline-none placeholder:text-fd-muted-foreground"
         />
         {query && (
           <button
             type="button"
             onClick={clear}
             aria-label="Clear the search"
-            className="absolute end-1.5 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-fd-muted-foreground hover:bg-fd-accent hover:text-fd-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
+            className="-m-1.5 shrink-0 rounded-md p-1.5 text-fd-muted-foreground hover:text-fd-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring"
           >
-            <X aria-hidden className="size-4" />
+            <X aria-hidden absoluteStrokeWidth strokeWidth={1.5} className="size-4" />
           </button>
         )}
       </div>
@@ -73,19 +86,42 @@ export function ErrorLookup() {
         id={`${id}-count`}
         role="status"
         aria-live="polite"
-        className="mt-2 text-sm text-fd-muted-foreground"
+        className="text-xs font-medium text-fd-muted-foreground"
       >
-        {countText(results.length, appMessages.length)}
+        {countText(results.length, shownQuery)}
       </p>
 
-      {results.length > 0 ? (
-        <ul id={`${id}-list`} aria-label="Error messages" className="mt-3 flex flex-col gap-3">
-          {results.map((entry) => (
-            <MessageCard key={entry.message} entry={entry} />
+      {!shownQuery.trim() ? (
+        <div id={`${id}-list`} className="flex flex-col gap-6">
+          {messageGroups.map((group, groupIndex) => (
+            <div key={group.title} className="flex flex-col gap-3">
+              <p
+                id={`${id}-group-${groupIndex}`}
+                className="text-xs leading-4 font-semibold tracking-[0.16em] text-fd-muted-foreground uppercase"
+              >
+                {group.title}
+              </p>
+              <ResultList
+                labelledBy={`${id}-group-${groupIndex}`}
+                messages={group.messages}
+                panelPrefix={`${id}-${groupIndex}`}
+                isOpen={(message) => open.has(message)}
+                onToggle={toggle}
+              />
+            </div>
           ))}
-        </ul>
+        </div>
+      ) : results.length > 0 ? (
+        <ResultList
+          id={`${id}-list`}
+          label="Matching error messages"
+          messages={results}
+          panelPrefix={`${id}-match`}
+          isOpen={(message) => results.length === 1 || open.has(message)}
+          onToggle={toggle}
+        />
       ) : (
-        <p id={`${id}-list`} className="mt-3 rounded-xl border bg-fd-card p-4 text-sm">
+        <p id={`${id}-list`} className="rounded-[10px] border bg-fd-card px-4 py-3.5 text-sm">
           Try fewer words, or only part of a word. If the message still isn’t here, tell us about it
           in the app under Settings &gt; Report a bug.
         </p>
@@ -94,18 +130,75 @@ export function ErrorLookup() {
   );
 }
 
-function MessageCard({ entry }: { entry: AppMessage }) {
-  const apps = (Object.keys(entry.ids) as App[]).map((app) => appNames[app]);
-
+function ResultList({
+  id,
+  label,
+  labelledBy,
+  messages,
+  panelPrefix,
+  isOpen,
+  onToggle,
+}: {
+  id?: string;
+  label?: string;
+  labelledBy?: string;
+  messages: AppMessage[];
+  panelPrefix: string;
+  isOpen: (message: string) => boolean;
+  onToggle: (message: string) => void;
+}) {
   return (
-    <li className="rounded-xl border bg-fd-card p-4 text-sm text-fd-card-foreground">
-      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-        <p className="text-base font-medium">
+    <ul
+      id={id}
+      aria-label={label}
+      aria-labelledby={labelledBy}
+      className="overflow-hidden rounded-[10px] border bg-fd-card text-fd-card-foreground"
+    >
+      {messages.map((entry, index) => (
+        <Result
+          key={entry.message}
+          entry={entry}
+          panelId={`${panelPrefix}-${index}`}
+          open={isOpen(entry.message)}
+          onToggle={() => onToggle(entry.message)}
+        />
+      ))}
+    </ul>
+  );
+}
+
+function Result({
+  entry,
+  panelId,
+  open,
+  onToggle,
+}: {
+  entry: AppMessage;
+  panelId: string;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <li className="border-t first:border-t-0">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={onToggle}
+        className="flex w-full items-center gap-3 px-5 py-4 text-start hover:bg-fd-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-fd-ring"
+      >
+        <CircleX
+          aria-hidden
+          absoluteStrokeWidth
+          strokeWidth={1.5}
+          className="size-4 shrink-0 text-fd-error"
+        />
+        <span className="min-w-0 flex-1 text-[15px] leading-6 font-semibold tracking-[-0.005em]">
           {messageParts(entry.message).map((part, index) =>
             part.fill ? (
               <var
                 key={index}
-                className="rounded bg-fd-muted px-1 font-mono text-[0.85em] not-italic text-fd-muted-foreground"
+                className="rounded bg-fd-muted px-1 font-mono text-[0.85em] font-normal not-italic text-fd-muted-foreground"
               >
                 {part.text}
               </var>
@@ -113,18 +206,30 @@ function MessageCard({ entry }: { entry: AppMessage }) {
               part.text
             ),
           )}
-        </p>
-        <p className="shrink-0 text-xs text-fd-muted-foreground">
-          <span className="sr-only">Shown on: </span>
-          {apps.join(' and ')}
-        </p>
+        </span>
+        <ChevronRight
+          aria-hidden
+          absoluteStrokeWidth
+          strokeWidth={1.5}
+          className={`size-4 shrink-0 text-fd-muted-foreground transition-transform duration-150 motion-reduce:transition-none ${open ? 'rotate-90' : ''}`}
+        />
+      </button>
+      <div id={panelId} hidden={!open} className="px-5 pt-1 pb-6 ps-[48px]">
+        <dl className="flex flex-col gap-5 text-[15px] leading-6">
+          <div className="flex flex-col gap-1.5">
+            <dt className="text-xs leading-4 font-semibold tracking-[0.16em] text-fd-muted-foreground uppercase">
+              What it means
+            </dt>
+            <dd>{entry.meaning}</dd>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <dt className="text-xs leading-4 font-semibold tracking-[0.16em] text-fd-muted-foreground uppercase">
+              What to do
+            </dt>
+            <dd>{entry.action}</dd>
+          </div>
+        </dl>
       </div>
-      <dl className="mt-3 grid gap-x-4 gap-y-1 sm:grid-cols-[max-content_1fr]">
-        <dt className="font-medium text-fd-muted-foreground">What it means</dt>
-        <dd className="mb-2 sm:mb-0">{entry.meaning}</dd>
-        <dt className="font-medium text-fd-muted-foreground">What to do</dt>
-        <dd>{entry.action}</dd>
-      </dl>
     </li>
   );
 }
