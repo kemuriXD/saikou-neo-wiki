@@ -1,0 +1,86 @@
+---
+title: Manifest
+description: The meta-data values Saikou Neo reads before it loads a source.
+---
+
+import { TypeTable } from 'fumadocs-ui/components/type-table';
+
+Saikou Neo reads a source's manifest before it loads any of its code. The
+`<application>` element needs two `meta-data` entries, plus a label and an
+optional icon.
+
+<TypeTable
+  type={{
+    'ani.saikou.neo.extension.api': {
+      type: 'integer',
+      required: true,
+      description:
+        'The extension API version the source was built against. The same number as the API version on Maven Central, and ExtensionApi.VERSION in code.',
+    },
+    'ani.saikou.neo.extension.class': {
+      type: 'string',
+      required: true,
+      description:
+        'The full name of the class that implements SourceExtension. It needs a constructor with no arguments.',
+    },
+    'android:label': {
+      type: 'string',
+      required: true,
+      description: 'The name people see in Settings › Sources.',
+    },
+    'android:icon': {
+      type: 'drawable',
+      description:
+        'The logo shown next to the name. Without one, the app shows the first letter of the name.',
+    },
+  }}
+/>
+
+## Example
+
+With the template, you set these in `gradle.properties` and the build fills in
+the manifest. Without it, write them into the manifest yourself.
+
+```properties tab="With the template" title="gradle.properties"
+source.name=Example source
+source.id=io.github.yourname.examplesource
+source.version=1.0.0
+source.class=com.example.source.ExampleSource
+source.apiVersion=4
+```
+
+```xml tab="By hand" title="AndroidManifest.xml"
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:icon="@drawable/source_icon"
+        android:label="Example source">
+        <meta-data
+            android:name="ani.saikou.neo.extension.api"
+            android:value="4" />
+        <meta-data
+            android:name="ani.saikou.neo.extension.class"
+            android:value="com.example.source.ExampleSource" />
+    </application>
+</manifest>
+```
+
+The source's application ID is its ID in Saikou Neo. Keep it the same for
+every version, so a new version replaces the old one.
+
+## Which versions load
+
+The API has two numbers. `VERSION` goes up with every change.
+`MIN_VERSION` only goes up when a change would break sources built before it.
+The app loads a source when its API version is from `MIN_VERSION` to
+`VERSION`. For API version 4, that's 1 to 4.
+
+A source built for a version outside that range is refused, with one of these
+messages:
+
+- Too old: "This source was built for an older version of Saikou Neo. Get a
+  newer version of the source, then add it again."
+- Too new: "This source was built for a newer version of Saikou Neo. Update
+  the app, then add it again."
+
+Build against the newest API version unless you need an older app to load your
+source. You can check a version in code with `ExtensionApi.compatibility()`.

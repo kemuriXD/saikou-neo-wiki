@@ -1,0 +1,168 @@
+---
+title: Use the template
+description: Make a source from the extension template and release it from GitHub.
+---
+
+import { File, Files, Folder } from 'fumadocs-ui/components/files';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+
+The [extension template](https://github.com/kemuriXD/saikou-neo-extension-template)
+is a working source with no servers yet. Copy it, add your code, and run one
+workflow to get a link and a short code people can add in the app.
+
+## What's in it
+
+<Files>
+  <Folder name=".github/workflows" defaultOpen>
+    <File name="build.yml" />
+    <File name="release.yml" />
+  </Folder>
+  <Folder name="source" defaultOpen>
+    <File name="build.gradle.kts" />
+    <Folder name="src/main" defaultOpen>
+      <File name="AndroidManifest.xml" />
+      <File name="kotlin/com/example/source/StarterSource.kt" />
+    </Folder>
+    <Folder name="src/test">
+      <File name="kotlin/com/example/source/StarterSourceTest.kt" />
+    </Folder>
+  </Folder>
+  <File name="CHANGELOG.md" />
+  <File name="gradle.properties" />
+  <File name="settings.gradle.kts" />
+</Files>
+
+Your code goes in `StarterSource.kt`. Your source's name, ID and version go in
+`gradle.properties`. You don't need to touch the rest.
+
+## Make your source
+
+<Steps>
+<Step>
+
+### Copy the template
+
+On GitHub, select **Use this template**, then **Create a new repository**.
+
+</Step>
+<Step>
+
+### Name it
+
+Change the three lines at the top of `gradle.properties`:
+
+```properties title="gradle.properties"
+source.name=Example source
+source.id=io.github.yourname.examplesource
+source.version=1.0.0
+```
+
+The name is what people see in Saikou Neo. The ID is unique to your source,
+in lowercase words with dots. Adding a newer version with the same ID
+replaces the old one.
+
+For a logo, put a square PNG named `icon.png` next to `gradle.properties`. It
+can be up to 1024 × 1024 pixels and 256 KB. Without one, the app shows the
+first letter of the name.
+
+</Step>
+<Step>
+
+### Write your code
+
+`StarterSource.kt` has two functions:
+
+- `servers(episode)` gets the anime's titles, IDs and episode number. Find the
+  episode on your site and return the servers that have it. An empty list
+  means your source doesn't have it.
+- `stream(server)` gets one of those servers back. Return its video links.
+
+[Extension API](/developers/api) has a full example. To test your code, set
+the sample episode in `StarterSourceTest.kt` to one your site has, then run:
+
+```bash
+./gradlew :source:testDebugUnitTest
+```
+
+</Step>
+<Step>
+
+### Add a signing key
+
+You do this once. Every version of a source must be signed with the same key,
+so keep the key file and its password safe.
+
+```bash
+keytool -genkeypair -keystore release.jks -alias source -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Source"
+```
+
+In your repo, open **Settings › Secrets and variables › Actions** and add two
+secrets: `KEYSTORE_PASSWORD` with the password, and `KEYSTORE_BASE64` with the
+key file as Base64 text.
+
+```bash tab="macOS or Linux"
+base64 < release.jks
+```
+
+```powershell tab="Windows"
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("release.jks"))
+```
+
+Never commit `release.jks`. The template's `.gitignore` leaves it out.
+
+</Step>
+<Step>
+
+### Release it
+
+Add a section for the version to `CHANGELOG.md`, such as `## 1.0.0`. Then go
+to **Actions › Release › Run workflow**.
+
+The workflow runs your tests, builds a signed APK and publishes a GitHub
+release with the APK and a `source.json` list. The release notes give a short
+code for that list.
+
+</Step>
+</Steps>
+
+## Add it in the app
+
+In <SettingPath path="Settings › Sources › Add a source" />, type the short
+code from the release notes, or this link:
+
+```text
+https://github.com/<you>/<repo>/releases/latest/download/source.json
+```
+
+The code and the link stay the same for every release and always lead to the
+newest version. [Add a source](/sources/add) shows these steps on the TV. To
+pick your own code, add a repository variable named
+`SHORT_CODE`, with 5 to 30 letters, numbers or underscores.
+
+## Release an update
+
+1. Raise `source.version` in `gradle.properties`, such as from `1.0.0` to
+   `1.1.0`.
+2. Add a `## 1.1.0` section to the top of `CHANGELOG.md`.
+3. Run the Release workflow again.
+
+Each version can only be released once. People who added your source from its
+list see the update in <SettingPath path="Settings › Sources" />.
+
+## Keep your code private
+
+A TV can't download from a private repo. A private source can release into a
+separate public repo instead, which then holds only the APKs and a
+`sources.json` list. Several private sources can share one public repo. The
+template's README explains how to set this up with a GitHub App.
+
+## Good to know
+
+- The app provides the extension API and the Kotlin standard library when it
+  loads your source, so your APK only holds your own code.
+- To use a library, add it to `dependencies` in `source/build.gradle.kts` with
+  `implementation`. It goes into your APK, so its licence has to fit too. See
+  [Licence](/developers/licence).
+- R8 is off. If you turn it on, add a keep rule for your source's class.
+- If you rename `StarterSource` or its package, update `source.class` in
+  `gradle.properties` to match.
