@@ -1,0 +1,12 @@
+{
+  "title": "AniList",
+  "pages": [
+    "index",
+    "update-anilist",
+    "private-mode",
+    "notice-and-undo",
+    "continue-watching",
+    "where-to-pick-up",
+    "myanimelist"
+  ]
+}

@@ -1,0 +1,51 @@
+---
+title: AniList and this TV disagree
+description: Choose where to carry on when AniList and the TV are at different episodes.
+---
+
+Sometimes AniList and this TV are at different places in a show. Maybe you
+watched on another device, or with Update AniList off. When that matters, the
+TV asks which one to carry on from.
+
+## When it asks
+
+It asks when you press the main Resume button on Details and:
+
+- this TV is further on than AniList, or
+- this TV has an episode part-watched that isn't AniList's next one.
+
+{/* screenshot: tv – Details with the "AniList and this TV disagree" dialog, AniList · Recommended focused above This TV */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The AniList and this TV disagree dialog"
+/>
+
+It doesn't ask when:
+
+- only one side knows the show,
+- both are at the same episode, or
+- AniList is further on and this TV has nothing part-watched.
+
+Picking an episode from the Episodes list never asks, because you've already
+chosen.
+
+## The two choices
+
+The dialog shows each side's place, such as "Episode 4 marked watched on
+AniList" or "Episode 6 watched on this TV", and when it last changed.
+
+- **AniList · Recommended** plays the episode after your AniList progress, from
+  the start. This TV moves to match.
+- **This TV** plays from where you stopped here. AniList moves to match this
+  TV.
+
+<Key name="back" /> closes the dialog and changes nothing.
+
+Choosing This TV when it's behind AniList moves your AniList progress back.
+It's the only time the TV lowers your progress. If AniList doesn't take it, the
+TV asks again next time.
+
+In [Private mode](/anilist/private-mode) it never asks. This TV's place is
+used.

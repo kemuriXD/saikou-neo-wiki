@@ -1,0 +1,61 @@
+---
+title: The notice and Undo
+description: See each change the TV makes to AniList, and put a wrong one back.
+---
+
+Each time the TV changes your AniList list, a notice shows at the bottom left
+with an Undo button. It says what changed, such as "episode 4 on AniList" or
+"Completed on AniList".
+
+{/* screenshot: tv – Details after Mark watched up to here, with the notice and Undo at the bottom left */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The AniList notice with Undo at the bottom left of Details"
+/>
+
+## What shows a notice
+
+- Finishing an episode in the player.
+- A new status, or Remove from your list, from the list button.
+- Mark watched up to here or Mark unwatched on Details.
+
+Off, Private mode and Ask for each show before you answer send nothing, so they
+show no notice. Updates sent later from the TV's waiting list, such as when the
+app starts, show none either.
+
+## In the player
+
+The notice waits while the video plays full screen. It shows when Up next
+appears. Focus stays on Play, and <Key name="down" /> reaches Undo.
+
+If you leave the player first, the notice shows on the screen you land on.
+
+## Using Undo
+
+Outside the player, Undo starts focused. Press <Key name="ok" /> to undo.
+Any arrow or <Key name="back" /> moves focus off Undo and leaves the notice up.
+
+The notice stays for 8 seconds after focus leaves Undo.
+
+Undo puts the AniList entry back as it was before the change. That includes
+status, progress, rewatch count, score, notes and dates. A show the change
+added to your list comes off it again. A show you removed comes back.
+
+Undo only changes AniList. This TV's own place in the show stays where it is.
+
+## Saved for later
+
+If AniList couldn't be reached, the notice says "saved for later" and "Sent to
+AniList when this TV is back online". Undo takes that update off the waiting
+list.
+
+## Couldn't undo
+
+Undo does nothing if the entry changed on AniList since, or AniList can't be
+reached. The notice then says "Couldn't undo", with "AniList changed since, or
+can't be reached".
+
+A mark from Details that AniList didn't take goes back on its own. Its notice
+says the episode was "not marked watched" or "not marked unwatched".
