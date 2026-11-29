@@ -5,43 +5,34 @@ description: Put the Saikou Neo companion on an Android phone.
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-The phone uses the same APK as the TV. On a phone it opens the companion, which
-signs you in to AniList, pairs your TVs and sends them sources.
+The phone uses the same links as the TV. The app checks what it's running on:
+a TV gets the full app, and a phone gets the companion, which signs you in to
+AniList, pairs your TVs and sends them sources.
 
 ## Before you start
 
 - You need an Android phone running Android 7.0 or newer. There's no iPhone
   app.
-- There's no public release yet <Planned />. Test builds are on the app's
-  [build
-  page](https://github.com/kemuriXD/saikou-neo/actions/workflows/android.yml?query=branch%3Amain+is%3Asuccess),
-  and you need to be signed in to GitHub to download one.
+- Pick the same channel you used on your TV. See [Pick a
+  channel](/get-started/install-tv#pick-a-channel).
 
 ## Install the APK
 
 <Steps>
 <Step>
 
-### Download the build
+### Open the link
 
-On your phone, open the build page, open the newest run and download
-`saikou-neo-alpha-debug`.
-
-</Step>
-<Step>
-
-### Unzip it
-
-The download is a ZIP file. Open it in your phone's Files app and extract the
-APK.
+On your phone, open the link for your channel in your browser, such as
+[saikou.tv/stable](https://saikou.tv/stable). The APK downloads.
 
 </Step>
 <Step>
 
-### Install it
+### Allow the install
 
-Open the APK. Android asks whether your Files app may install unknown apps.
-Allow it, then choose Install.
+Open the downloaded APK. Android asks whether your browser may install unknown
+apps. Turn it on, go back, then choose Install.
 
 {/* screenshot: phone – Android's install prompt for the Saikou Neo APK */}
 
@@ -62,5 +53,7 @@ in here. Watch on your TV.**
 
 </Step>
 </Steps>
+
+To update, open the same link again and install over the app you have.
 
 Next, see what the TV shows the [first time you open it](/get-started/first-launch).
