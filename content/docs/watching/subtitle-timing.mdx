@@ -1,0 +1,43 @@
+---
+title: Subtitle timing
+description: Move subtitles earlier or later when they don't match the speech.
+---
+
+Sometimes subtitles show up before or after the line is spoken. You can move
+them while the video plays.
+
+1. Open the side panel with Menu, or select **Audio and subtitles** in the
+   controls.
+2. Move down to **Subtitle timing**.
+3. Press <Key name="left" /> to move subtitles earlier, or <Key name="right" />
+   to move them later. Each press is a tenth of a second. Hold the key to keep
+   moving.
+4. Press <Key name="ok" /> to put them back to **0.0 s**.
+
+The row shows how far they've moved, such as **+0.5 s** or **−1.2 s**. They
+can move up to a minute either way.
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The Subtitle timing row in the side panel"
+  caption="Subtitle timing, with the hint under the panel."
+/>
+
+{/* screenshot: tv – the side panel on Audio and subtitles with the Subtitle timing row focused at +0.5 s, a subtitle line on the video, and the hint "Left moves subtitles earlier and Right later. OK goes back to 0." */}
+
+## How it behaves
+
+- The change works at once. The video doesn't pause or reload.
+- It stays while you seek, or change track, quality or server.
+- It isn't saved. The next episode starts at **0.0 s**.
+- After moving subtitles later, a line that already passed doesn't show again.
+  The next one is on time.
+- Hard Sub servers have their subtitles in the video, so they can't be moved.
+  The row says **Subtitles in the video can’t be moved**.
+
+---
+
+The video in the pictures on this page is _Sintel_, © Blender Foundation,
+[durian.blender.org](https://durian.blender.org), shared under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).

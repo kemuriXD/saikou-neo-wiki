@@ -1,0 +1,82 @@
+---
+title: Choose a source and server
+description: Pick where an episode plays from, and whether it's Sub, Dub or Hard Sub.
+---
+
+Saikou Neo doesn't come with video sources. A source is an extension you add
+yourself. When you pick an episode, every source you've added is asked for
+servers that can play it. You pick one, and the player opens.
+
+If you haven't added a source yet, the page says **No sources installed yet**
+and offers **Add a source**.
+
+## Open the servers
+
+1. Open a show and go to its episodes.
+2. Select an episode with <Key name="ok" />.
+3. The servers page opens over the episode list.
+
+The main button on a show's page works a little differently. **Play** or
+**Resume** plays straight away on the server the show last played on. If
+there isn't one yet, it opens the servers page for that episode.
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The servers page, with sources on the left and servers on the right"
+  caption="Sources on the left, the focused source's servers on the right."
+/>
+
+{/* screenshot: tv – the servers page for one episode, the example source focused on the left, the All pill selected, Sub and Dub headings with a few server rows showing qualities and a runtime */}
+
+## Sources and servers
+
+Your sources are listed on the left, in the order you added them. Each one says
+how it's doing:
+
+- **Looking…** while it's still being asked.
+- How many servers it found, such as **5 servers**.
+- Why it found none, such as **No servers for this episode** or **Didn’t answer
+  in 25 s**.
+
+Move to a source to see its servers on the right. Each server row shows its
+name, the video sizes it offers and how long the episode runs, such as
+**1080p · 720p · 24 min**. A server with no name of its own shows as **Default
+server**.
+
+When a source failed, select **Retry** to ask it again, or pick another source
+on the left.
+
+## Sub, Dub and Hard Sub
+
+Servers come in three kinds:
+
+| Kind         | Audio    | Subtitles                                                         |
+| ------------ | -------- | ----------------------------------------------------------------- |
+| **Sub**      | Original | Separate. You can turn them off, restyle and retime them.         |
+| **Hard Sub** | Original | Part of the video. They can't be turned off, restyled or retimed. |
+| **Dub**      | Dubbed   | Whatever the server carries.                                      |
+
+Hard Sub servers are listed under Sub, after the plain Sub ones.
+
+The pills above the servers pick what the list shows: **All**, **Sub** or
+**Dub**. A pill only changes this page. To pick what shows every time, set <SettingPath path="Settings › Playback › Sub or Dub" /> to **Sub**, **Dub** or **Both**.
+
+If you picked Dub and a source only has Sub for an episode, the page says so,
+for example **No Dub yet for episode 3**. You can switch the pill, or change the
+setting.
+
+## When a server stops
+
+The player asks the server you picked for its stream. If that server fails
+before the video starts, the next server in the list is tried once.
+
+If a server stops answering while you watch, the player says so and offers:
+
+- **Try** the next server, named on the button.
+- **Choose another server**, which goes back to the servers page.
+- **Try** the same server **again**. When the link has expired, this comes
+  first, since a fresh link from the same server usually works.
+
+If a server keeps failing, select **Report this** in the same dialog to tell
+the developers.
