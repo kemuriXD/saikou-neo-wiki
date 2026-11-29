@@ -1,0 +1,118 @@
+---
+title: Fix a problem
+description: Common problems on the TV and phone, and how to fix them.
+---
+
+import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
+
+Find what you're seeing below and open it. If the app shows a message, you can
+also look it up in [Error messages](/help/error-messages).
+
+## Getting online
+
+<Accordions type="single">
+  <Accordion title="The TV says No internet connection">
+    Saikou Neo needs the internet for the catalogue and for streams.
+
+    1. Check the TV's Wi-Fi or cable.
+    2. On the message, choose **Network settings** to open the TV's own network settings.
+    3. Wait. The app tries again by itself every 30 seconds.
+
+  </Accordion>
+  <Accordion title="Rows, search or the Schedule won't load">
+    The catalogue comes from AniList, and air times in the Schedule come from
+    AnimeSchedule.net. Either can be busy for a minute or two.
+
+    - If the message says AniList or AnimeSchedule.net is busy, wait a minute, then press **Try again**.
+    - If it says the TV isn't online, check its Wi-Fi or cable first.
+    - If it keeps happening for an hour or more, [report a bug](/help/report-a-bug).
+
+  </Accordion>
+</Accordions>
+
+## Playing episodes
+
+<Accordions type="single">
+  <Accordion title="Nothing plays, or it says No sources installed yet">
+    Saikou Neo doesn't come with video sources. You add your own, and they find
+    streams for the anime you pick.
+
+    Open <SettingPath path="Settings › Sources" /> and choose **Add a source**. Enter the link or short code that came with it.
+
+  </Accordion>
+  <Accordion title="A source keeps failing">
+    Sites sometimes have trouble for a while. Your other sources still work.
+
+    1. On the episode's sources screen, pick another source on the left.
+    2. To test the source, open <SettingPath path="Settings › Sources" />, select it and choose **Check**. The check shows which step failed: Loads, Reaches its site, Finds servers or Gets a stream.
+    3. Look for an update in the same list. **Update all** updates every source that has one.
+
+  </Accordion>
+  <Accordion title="The video stops partway, or a server stopped answering">
+    The server stopped sending video. Choose **Choose another server**, or try the same server again.
+
+    If a server fails before the video starts, the app tries the next server once by itself.
+
+  </Accordion>
+  <Accordion title="Only sub, or only dub, shows up">
+    Your sources may only have one version of that episode. Change which servers show in <SettingPath path="Settings › Playback › Sub or Dub" />.
+  </Accordion>
+  <Accordion title="It plays the wrong show or episode">
+    Try another source first. If more than one source gets it wrong, [report a bug](/help/report-a-bug) and pick **Wrong show or episode**.
+  </Accordion>
+  <Accordion title="Subtitles are early or late">
+    While the video plays, open **Audio and subtitles** and go to **Subtitle timing**. <Key name="left" /> moves subtitles earlier and <Key name="right" /> later. <Key name="ok" /> goes back to 0.
+
+    Subtitles that are part of the video can't be moved.
+
+  </Accordion>
+  <Accordion title="The TV stutters or feels slow">
+    Turn on <SettingPath path="Settings › Display › Slow TV mode" />. It gives the app a lighter look with fewer effects.
+  </Accordion>
+</Accordions>
+
+## AniList and your list
+
+<Accordions type="single">
+  <Accordion title="AniList didn't update after I watched">
+    Check these on the TV, in order:
+
+    1. **Private mode.** When it's on, Home shows "Private mode · AniList isn't updated". Turn it off in <SettingPath path="Settings › Account › Private mode" />.
+    2. **Update AniList.** In <SettingPath path="Settings › Account › Update AniList" />, **Always** moves your progress on its own. **Ask for each show** asks once per show. **Off** leaves AniList as it is.
+    3. If the TV was offline, it says "Sent to AniList when this TV is back online" and sends your progress later.
+
+    Your place in the episode is always saved on the TV.
+
+  </Accordion>
+  <Accordion title="The TV asks where to carry on">
+    "AniList and this TV disagree" means AniList and the TV have different progress for the show. Pick **AniList** or **This TV**. The other one is updated to match.
+  </Accordion>
+</Accordions>
+
+## Signing in and pairing
+
+<Accordions type="single">
+  <Accordion title="The phone can't find or reach the TV">
+    - Put the phone and the TV on the same Wi-Fi.
+    - Keep Saikou Neo open on the TV with the code showing.
+    - Codes last 10 minutes. If it expired, choose **Get a new code** on the TV.
+
+  </Accordion>
+  <Accordion title="The phone can't scan the code">
+    If the phone says **Camera access is off**, tap **Open settings** and let Saikou Neo use the camera.
+
+    You can also choose **Type the code instead** and enter the 6-character code shown under the QR code on the TV.
+
+  </Accordion>
+  <Accordion title="The numbers on the phone and TV don't match">
+    Don't confirm. Someone else may be connecting. Start again with a new code and only tap **It matches** if the numbers are exactly the same.
+  </Accordion>
+  <Accordion title="The phone says You've been signed out">
+    AniList stops accepting a sign-in after a while, or when you change your password. Sign in again on the phone to carry on.
+  </Accordion>
+</Accordions>
+
+## Still stuck?
+
+[Report a bug](/help/report-a-bug) from the TV or phone. The report shows you
+what it sends before anything leaves the device.
