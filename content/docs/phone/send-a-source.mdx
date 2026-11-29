@@ -1,0 +1,98 @@
+---
+title: Send a source
+description: Pick sources on your phone and send them to a TV, instead of typing a link with the remote.
+---
+
+Saikou Neo ships with no sources. You add the ones you want. Typing a long link
+with a remote is slow, so you can paste it on your phone and send it to the TV
+instead.
+
+Sources run inside the app. Only add ones you trust. Read the
+[disclaimer](https://github.com/kemuriXD/saikou-neo/blob/main/DISCLAIMER.md)
+before you add any.
+
+## Before you start
+
+- Have the link or short code for a source, or for a list of sources.
+- Put the phone and the TV on the same Wi-Fi.
+
+## Send sources to a TV
+
+1. On the TV, go to <SettingPath path="Settings › Sources" /> and choose
+   **Add from my phone**. The TV shows a QR code.
+2. On your phone, open a TV's options under **Your TVs** and tap
+   **Send a source**.
+3. Point your camera at the code on the TV. It scans on its own.
+4. Both screens show the same numbers. Tap **It matches** on the phone only if
+   they're exactly the same, and choose **It matches** on the TV too.
+5. Paste the link or code into **Link or code**, then tap **Check link**.
+6. Tick the sources you want. Nothing starts ticked.
+7. Tap **Send to TV**. The phone shows that the TV has the list.
+8. Finish on the TV. It lists what's arriving and installs nothing until you
+   press **Install**.
+
+{/* screenshot: phone – the Pick sources screen with a list from the example source, one row ticked and the Send 1 source button */}
+
+<DeviceFrame
+  device="phone"
+  src="/screens/sample-phone.svg"
+  alt="The phone's Pick sources screen, with one source ticked and a Send 1 source button"
+  caption="Tick the sources to send, then send them to the TV."
+/>
+
+{/* screenshot: tv – the Add from my phone screen showing what's arriving from the phone, with the Install button */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The TV lists the sources the phone sent, with an Install button"
+  caption="The TV installs nothing until you press Install."
+/>
+
+## What the list shows
+
+When a link leads to a list, each source shows how it fits the TV:
+
+| What you see                              | What it means                                           |
+| ----------------------------------------- | ------------------------------------------------------- |
+| Version 2.1.0                             | Not on the TV yet. Tick it to add it.                   |
+| Update from 2.0.0 to 2.1.0                | A newer version than the one on the TV.                 |
+| Installed, version 2.1.0                  | Already on the TV at this version.                      |
+| Installed. Tick to get updates            | Already on the TV. Tick it to keep getting its updates. |
+| Needs a newer version of the app          | Update Saikou Neo on the TV first. It can't be ticked.  |
+| Built for an older version of the app     | The source hasn't caught up with the app yet.           |
+| Doesn't work with this version of the app | This source can't be added.                             |
+
+A link to a single source shows as one row, **One source, checked on the TV**.
+
+If nothing fits, the phone says every source is installed or needs a newer
+version of the app.
+
+The TV checks everything again before it installs. It never relies on the
+phone's checks alone.
+
+## If the link doesn't work
+
+| What you see                                  | What to do                              |
+| --------------------------------------------- | --------------------------------------- |
+| No source has that code                       | Check the code and try again.           |
+| That link isn't secure                        | Use a link that starts with `https://`. |
+| This link isn't a source or a list of sources | Check you copied the right link.        |
+| Couldn't read the list at that link           | Check the link and try again.           |
+
+## If sending stops
+
+Nothing installs on the TV unless you press **Install** there. If sending stops,
+open **Add from my phone** on the TV again and tap **Scan again** on the phone.
+
+| What you see                      | What it means                                                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------------- |
+| Lost the connection to the TV     | The TV closed Add from my phone, or the Wi-Fi dropped. Open it again and scan the new code. |
+| The codes don't match             | Nothing was sent. Someone else may be connecting. Scan again and check the code first.      |
+| The TV says the codes don't match | The TV chose that the numbers were different. Open Add from my phone again and check.       |
+| Stopped on the TV                 | Add from my phone was closed on the TV. Open it again to send sources.                      |
+| The TV stopped waiting            | Nothing was sent in time. The TV still shows its code, so you can scan it again.            |
+| The TV didn't take the sources    | Nothing will install. Scan the code again and try another link.                             |
+
+On the phone, these messages use your TV's name, such as "Lost the connection to
+Living room TV".
