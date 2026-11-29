@@ -1,0 +1,66 @@
+---
+title: Phone companion
+description: What Saikou Neo does on your phone, and how to sign in.
+---
+
+Saikou Neo on your phone looks after the things a TV remote is bad at. You use
+it to:
+
+- sign in to AniList once, then pair each TV so it signs in too
+- send sources to a TV without typing a link with the remote
+- finish bug reports that a TV starts, where typing is easier
+
+The phone doesn't play anything. Watching happens on the TV.
+
+{/* screenshot: phone – the Welcome screen, "Sign in here. Watch on your TV.", with the Sign in with AniList button */}
+
+<DeviceFrame
+  device="phone"
+  src="/screens/sample-phone.svg"
+  alt="The phone's Welcome screen, with a Sign in with AniList button at the bottom"
+  caption="The Welcome screen you see the first time you open the app."
+/>
+
+## Get the app
+
+The phone uses the same app as the TV. Install it on an Android phone or tablet
+and it opens the phone screens on its own.
+
+An iPhone app <Planned>Planned. Not built yet.</Planned> is on the list. It
+will have the same steps as the Android one.
+
+## Sign in with AniList
+
+1. Open Saikou Neo on your phone.
+2. Tap **Sign in with AniList**. Your browser opens anilist.co.
+3. Sign in to AniList there and allow Saikou Neo.
+4. The app comes back and shows **Checking with AniList…** for a moment.
+5. You see **Signed in as** and your AniList name. Tap **Pair a TV** to carry on.
+
+Saikou Neo never sees your password. You type it on anilist.co.
+
+If you don't have a browser on your phone, the app can't open anilist.co. Install
+one, then try again.
+
+## If sign-in doesn't work
+
+The app tells you what went wrong and shows **Try again**.
+
+| What you see                       | What to do                                                                                    |
+| ---------------------------------- | --------------------------------------------------------------------------------------------- |
+| Couldn't reach AniList             | Your phone looks offline. Check Wi-Fi or mobile data, then try again.                         |
+| The sign-in timed out              | The AniList page was open for more than 10 minutes. Try again and finish it in one go.        |
+| AniList didn't accept the sign-in  | Try again. If it keeps happening, sign out of anilist.co in your browser and sign back in.    |
+| Couldn't finish signing in         | The phone couldn't keep your sign-in. Try again, and restart the phone if it keeps happening. |
+| You've been signed out             | AniList stopped accepting this phone's sign-in. Sign in again to carry on.                    |
+| Sign-in isn't set up in this build | This copy of the app can't sign in. Install a build from the releases page.                   |
+
+AniList stops accepting a sign-in after a while, or when you change your
+password. When that happens, sign in again.
+
+## What's next
+
+- [Your TVs](/phone/your-tvs): pair a TV and see the ones you've paired.
+- [Send a source](/phone/send-a-source): add sources to a TV from your phone.
+- [Your account](/phone/account): sign out, crash reports and bug reports.
+- [Remove a TV or sign it out](/phone/remove-or-sign-out): what each one does.
