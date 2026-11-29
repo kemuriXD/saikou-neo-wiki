@@ -1,0 +1,58 @@
+---
+title: Lists of sources
+description: One link can lead to a list of sources, so you tick the ones you want.
+---
+
+<Callout type="warn" title="Only add sources you trust">
+  A list is only as safe as the link it came from. See [Staying safe](/sources/safety).
+</Callout>
+
+Some links and codes lead to a list of sources instead of one. You add a list
+the same way as a single source, with [Add a source](/sources/add).
+
+## Pick from a list
+
+1. In <SettingPath path="Settings › Sources" />, choose **Add a source**.
+2. Type the link or code for the list and choose **Add**.
+3. The **Choose sources** panel opens. Tick the sources you want.
+4. Choose the button at the bottom. It says how many you ticked, such as
+   **Add 2 sources**.
+
+The ticked sources are added one at a time. The button counts them as they
+go, such as **Adding 1 of 2…**.
+
+{/* screenshot: tv – the Choose sources panel for a list holding only Example source, its row ticked, Add 1 source button */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The Choose sources panel, with one source ticked"
+  caption="Choose sources, with one source ticked."
+/>
+
+Nothing starts ticked. You choose what goes on your TV.
+
+## What each row says
+
+| Row                                       | Meaning                                                                                            |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Version 1.2.0                             | Not installed yet. You can tick it.                                                                |
+| Update from 1.1.0 to 1.2.0                | You have an older version. Tick it to update.                                                      |
+| Installed, version 1.2.0                  | You already have this version or a newer one.                                                      |
+| Installed. Tick to get updates            | You have it, but not from this list. Tick it so the app can [check for updates](/sources/updates). |
+| Needs a newer version of the app          | Update Saikou Neo first.                                                                           |
+| Built for an older version of the app     | Wait for a newer version of the source.                                                            |
+| Doesn't work with this version of the app | This version of the source can't be used.                                                          |
+| Couldn't add this source. Try again.      | Something went wrong while adding it. Try again.                                                   |
+
+## If the list has nothing to add
+
+- **None of the sources in that list work with this version of the app.**
+  Every source in it was built for another version of Saikou Neo.
+- **You already have every source in that list.** There's nothing new to add.
+
+## Why lists help
+
+A source added from a list can get updates. The app remembers the list and
+looks there for newer versions. A source added from a link to a single file
+can't, so it shows **No updates: add it again from its list**.

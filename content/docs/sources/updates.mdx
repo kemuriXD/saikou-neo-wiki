@@ -1,0 +1,63 @@
+---
+title: Update sources
+description: The TV looks for newer versions of your sources. You choose when to install them.
+---
+
+The TV looks for newer versions of your sources by itself. It never installs
+one without you. A new version can break a source that works, and there's no
+way back to the old one, so updating is always your choice.
+
+## When the TV looks
+
+- When the app starts, at most once every 12 hours.
+- Each time you open <SettingPath path="Settings › Sources" />.
+
+If it can't check, it says nothing and tries again next time.
+
+When there are updates, Settings shows how many next to **Sources**.
+
+## Update one source
+
+A source with an update says so on its row, such as **Version 1.1.0 · 1.2.0
+is out**.
+
+1. Open <SettingPath path="Settings › Sources" />.
+2. On the source's row, choose **Update**.
+
+The row says **Updating to 1.2.0**, then **Updated to 1.2.0**.
+
+{/* screenshot: tv – Settings › Sources with Example source showing "Version 1.0.0 · 1.1.0 is out", its Update button and Update all (1) at the top */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="A source row offering an update, with Update all at the top"
+  caption="A source with an update."
+/>
+
+## Update them all
+
+Above your sources, choose **Update all**. It shows how many, such as **Update
+all (2)**. Updates install one at a time, and the heading counts them, such as
+**Updating 1 of 2**. A source waiting its turn says **Waiting to update to**
+its new version.
+
+If one update fails, the rest still go ahead.
+
+## What a row can say
+
+| Row                                     | Meaning                                                                                                           |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Version 1.1.0 · 1.2.0 is out            | An update is ready. Choose **Update**.                                                                            |
+| Version 1.1.0 · 1.2.0 needs a newer app | The new version needs a newer Saikou Neo. Update the app first.                                                   |
+| No updates: add it again from its list  | It was added from a single link, so the app can't look for updates. Add it again from its [list](/sources/lists). |
+| Didn't update. Still on 1.1.0           | The update failed. Your old version still works. Try again later.                                                 |
+
+## How the TV finds updates
+
+When you add a source from a list, the TV remembers the list's link. It reads
+that list again to see if there's a newer version. If you add the same source
+from another list, the TV uses the newer list from then on.
+
+Adding a source again from its list also updates it. The list shows it as an
+update, such as **Update from 1.1.0 to 1.2.0**.

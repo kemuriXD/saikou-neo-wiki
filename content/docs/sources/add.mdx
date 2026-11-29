@@ -1,0 +1,65 @@
+---
+title: Add a source
+description: Add a source on the TV with the link or short code that came with it.
+---
+
+<Callout type="warn" title="Only add sources you trust">
+  Sources run with the app's permissions. See [Staying safe](/sources/safety).
+</Callout>
+
+A source comes with a link or a short code. Either one works. A code is
+shorter, so it's easier to type with a remote.
+
+## Steps
+
+1. Open <SettingPath path="Settings › Sources" />.
+2. Choose **Add a source**. A panel opens.
+3. Under **Link or code**, type the link or code that came with the source.
+4. Choose **Add**. The button says **Checking…** while the app gets the source.
+
+{/* screenshot: tv – the Add a source panel open, Link or code field empty, Add button focused */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The Add a source panel, with a field for a link or code"
+  caption="The Add a source panel."
+/>
+
+If the link leads to one source, it's added and shows under **Installed**. If
+it leads to a list of sources, the **Choose sources** panel opens so you can
+pick. See [Lists of sources](/sources/lists).
+
+Typing on a TV is slow. To paste a link on your phone instead, use [Add from
+my phone](/sources/from-phone).
+
+## Links and codes
+
+- A link must start with `https://`. The app won't download a source over a
+  link that isn't secure. The one exception is an address on your home
+  network, for people testing a source they made.
+- A short code is letters, numbers, `-` and `_`. The app looks up the link the
+  code stands for, then carries on as if you had typed that link.
+
+## If it doesn't work
+
+| What the app says                                             | What to do                                                              |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| No source has that code. Check it and try again.              | The code is wrong or no longer works. Check each character.             |
+| That link isn't secure. Use one that starts with https://.    | Use the `https://` link for the source.                                 |
+| Couldn't get a source from that link. Check it and try again. | The link doesn't lead to a source. Check you copied all of it.          |
+| Couldn't read the list at that link. Check it and try again.  | The link leads to a list the app can't read. Ask whoever runs the list. |
+
+### Can't use this source
+
+Sometimes the app gets the source but can't use it. A **Can't use this
+source** panel names the source and says why:
+
+- **This source was built for a newer version of Saikou Neo.** Update the app,
+  then add the source again.
+- **This source was built for an older version of Saikou Neo.** Get a newer
+  version of the source, then add it again.
+- **This source doesn't work with this version of Saikou Neo.** Get a newer
+  version of the source, then add it again.
+
+Choose **Close** to go back. Nothing was added.

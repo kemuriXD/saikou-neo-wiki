@@ -1,0 +1,72 @@
+---
+title: Check a source
+description: Run a health check to see if a source can still find a stream.
+---
+
+Sites change and sources stop working. A check tells you whether a source
+still works, without playing anything. It follows the same path the app takes
+when you play an episode, and stops at the first step that fails.
+
+## Check one source
+
+1. Open <SettingPath path="Settings › Sources" />.
+2. On the source's row, choose **Check**.
+
+A panel opens and shows each step as it runs. A check can take up to half a
+minute while the source looks around its site. To end it early, choose
+**Stop**.
+
+{/* screenshot: tv – the check panel for Example source after it passed, all four steps ticked, title "This source works" */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The check panel, with every step passed"
+  caption="A check that passed."
+/>
+
+## Check them all
+
+Above your sources, choose **Check all**. Each row shows how its check is
+going. Choose **Stop checks** to end them.
+
+While checks run, you can't update or remove a source.
+
+## The steps
+
+| Step             | Passed when                        |
+| ---------------- | ---------------------------------- |
+| Loads            | Started                            |
+| Reaches its site | The site answered                  |
+| Finds servers    | Found servers for a test episode   |
+| Gets a stream    | Got a stream from the first server |
+
+If a source doesn't name a site, the second step says **Skipped, the source
+names no site**.
+
+## Results
+
+When the check ends, the panel's title says how it went:
+
+- **This source works.** The row says how long it took, such as **Works,
+  checked in 2.4 s**.
+- **This source failed.** The row says why, such as **Failed: the site isn't
+  working right now**.
+- **Check stopped.** You stopped it before every step ran.
+
+Choose **Check again** to run it once more, or **Close**.
+
+## Why a check fails
+
+| Reason                                         | What it means                                                            |
+| ---------------------------------------------- | ------------------------------------------------------------------------ |
+| Didn't answer in 25 s                          | The source took too long. Try again.                                     |
+| Couldn't find a test episode                   | The source couldn't find the episode it tests with.                      |
+| The site blocked the request                   | The site refused the source.                                             |
+| Too many requests. Try again later             | The site wants you to wait. It may say how long.                         |
+| The site isn't working right now               | The site is down for now.                                                |
+| This TV isn't online. Check its Wi-Fi or cable | The TV has no internet.                                                  |
+| This source wouldn't start                     | The source itself has a problem. Look for an [update](/sources/updates). |
+
+Sites sometimes have trouble for a while. Try again later. Your other sources
+still work.
