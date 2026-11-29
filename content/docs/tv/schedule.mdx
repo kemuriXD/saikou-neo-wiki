@@ -1,0 +1,66 @@
+---
+title: Schedule
+description: See which episodes air each day this week, in your time zone.
+---
+
+Schedule lists this week's new episodes by day and time. Open it from the
+[side rail](/tv/side-rail). Its title is **Airing this week**, and every time is
+in your TV's time zone.
+
+{/* screenshot: tv – Schedule on Today, the highlight on the next episode to air, with Your list chosen */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="Schedule with day tabs across the top and today's episodes listed by time"
+  caption="Schedule, open on today."
+/>
+
+<Remote keys="dpad ok back" />
+
+## Pick a day
+
+The days of the week run across the top, Monday to Sunday. Today is marked
+**Today**. Each day shows how many episodes air, such as **5 eps**.
+
+Press <Key name="left" /> or <Key name="right" /> along the days. The list changes as you move, so you don't need to press <Key name="ok" />.
+
+Today opens on the next episode to air. Press <Key name="up" /> to see earlier ones and <Key name="down" /> for later ones.
+
+## Your list or all shows
+
+When you're signed in, two buttons above the days switch the list:
+
+- **Your list** shows only shows on your AniList list.
+- **All shows** shows everything airing.
+
+Signed out, Schedule shows all shows.
+
+## Read a row
+
+Each row shows the time, the show and a status line, such as
+**Episode 10 · Sub out now, dub Friday**. The status can be:
+
+| Status        | What it means                                  |
+| ------------- | ---------------------------------------------- |
+| **in 2h 14m** | How long until it comes out.                   |
+| **Out now**   | It's out.                                      |
+| **Delayed**   | It won't come out at the usual time this week. |
+
+The status names the release, such as **Sub**, **Raw** or **Dub**.
+
+Press <Key name="ok" /> on a row to open the show's [details page](/tv/details). A show that isn't on AniList yet can't be opened, and a short note says so.
+
+## Choose what Schedule lists
+
+You can change what shows up in the Schedule. Go to <SettingPath path="Settings › Schedule" />:
+
+- **Releases**: subs always show. You can add **Raw episodes** and **Dubs**.
+- **Formats**: TV series, movies, specials and more.
+- **Donghua**: anime made in China.
+- **Short episodes**: very short episodes.
+
+## When nothing airs
+
+If a day has nothing from your list, Schedule says so and offers
+**See all shows**. If Schedule can't load, choose **Try again**.

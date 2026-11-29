@@ -1,0 +1,84 @@
+---
+title: Home and its rows
+description: The spotlight at the top of Home, and the rows of shows under it.
+---
+
+Home is the first screen you see. A spotlight fills the top with one featured
+show. Rows of shows sit under it.
+
+{/* screenshot: tv – Home at rest, the highlight on the spotlight's Play button, rows peeking below */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="Home with a featured show in the spotlight and rows of posters below"
+  caption="Home, with the spotlight at the top."
+/>
+
+<Remote keys="dpad ok back" />
+
+## The spotlight
+
+The spotlight shows a featured show's title, a few details and the start of its
+story. A short line above the title says why it's there, such as
+**New episode today** or **#2 trending**.
+
+Its buttons are:
+
+- **Play** opens the show's [details page](/tv/details). If you've started the
+  show, it says **Resume** and the episode, such as **Resume E7**.
+- **Add to list** puts the show on your AniList list. It only shows when you're
+  signed in. Once the show is on your list, the button shows its status
+  instead. See [Your lists in Profile](/tv/profile).
+- **Details**, the button with the info icon, opens the details page.
+
+### See other featured shows
+
+Dots under the buttons stand for the featured shows.
+
+1. Press <Key name="right" /> past the last button to move onto the dots.
+2. Press <Key name="left" /> or <Key name="right" /> to change the show.
+3. Press <Key name="up" /> to go back to the buttons.
+
+## The rows
+
+Press <Key name="down" /> from the spotlight to go to the rows. Each row scrolls left and right.
+
+| Row               | What's in it                                         |
+| ----------------- | ---------------------------------------------------- |
+| Continue watching | Shows you started on this TV, with how much is left. |
+| Trending          | Shows a lot of people are watching right now.        |
+| This season       | Shows airing this season.                            |
+| Popular           | The most popular shows on AniList.                   |
+
+Continue watching only shows once you've started something. Each card says
+which episode and how long is left, such as **E7 · 12 min left**.
+
+Press <Key name="ok" /> on a show to open its [details page](/tv/details).
+
+### See a whole row
+
+Every row ends with **See more**. Choose it to see the whole list for that row.
+
+{/* screenshot: tv – the end of the Trending row with See more focused */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The end of a Home row with the See more button highlighted"
+  caption="See more at the end of a row."
+/>
+
+## Back to the top
+
+Down in the rows, press <Key name="back" /> once to go back to the spotlight. Pressing it again at the top leaves the app.
+
+## When Home can't load
+
+With no internet, Home shows **No internet connection**. Choose **Try again**,
+or **Network settings** to open the TV's network settings. Home also tries again
+by itself every 30 seconds.
+
+## Private mode
+
+If **Private mode** is on, Home shows a small line that says **Private mode · AniList isn’t updated**. Nothing you watch is sent to AniList until you turn it off in <SettingPath path="Settings › Account › Private mode" />.
