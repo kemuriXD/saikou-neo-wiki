@@ -1,0 +1,15 @@
+{
+  "title": "Using the TV app",
+  "pages": [
+    "index",
+    "remote",
+    "side-rail",
+    "home",
+    "search",
+    "discover",
+    "schedule",
+    "details",
+    "episodes",
+    "profile"
+  ]
+}

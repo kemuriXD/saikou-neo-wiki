@@ -1,0 +1,105 @@
+---
+title: Episodes and marking watched
+description: Pick an episode, see what you've watched and change it.
+---
+
+The **Episodes** tab on a [details page](/tv/details) lists every episode of the
+show. You can also get there with the **Episodes** button at the top of the
+page.
+
+{/* screenshot: tv – the Episodes tab with one episode watched, one part-watched and the Hold OK hint above */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The Episodes tab with episode rows, a watched tick and time left on one"
+  caption="The Episodes tab."
+/>
+
+<Remote keys="dpad ok hold-ok back" />
+
+## The list
+
+A line at the top says how many episodes there are, such as **12 episodes**. A
+show that's still airing says how many are out so far.
+
+Long shows are split into ranges, such as **1–12** and **13–24**. Move along the
+ranges and the list changes to show that range. The list opens on the range
+with your next episode.
+
+Each episode shows a picture, its number and title, its length and when it
+aired. Some also show a line of its story.
+
+## What the marks mean
+
+| Mark                     | What it means                                                |
+| ------------------------ | ------------------------------------------------------------ |
+| A tick and **Watched**   | You've watched it.                                           |
+| **12 min left**, in pink | You stopped partway. A line under the picture shows how far. |
+| **Filler**               | It isn't part of the main story.                             |
+| **Recap**                | It looks back at earlier episodes.                           |
+
+When you're signed in, the watched marks come from your AniList list. Signed
+out, they come from what you've watched on this TV.
+
+## Play an episode
+
+Press <Key name="ok" /> on an episode. Saikou Neo looks for it in your sources and shows the servers it found. To play anything, you need at least one source added.
+
+## Mark watched or unwatched
+
+You need to be signed in to AniList for this. Above the list, a hint says
+**Hold OK to mark watched**.
+
+1. Move to an episode.
+2. Hold <Key name="ok" /> until a menu opens beside it. If your remote has a
+   Menu button, you can press that instead.
+3. Choose one:
+   - **Mark watched up to here** marks this episode and every one before it.
+     The menu shows where AniList moves to, such as
+     **AniList moves to episode 7**.
+   - **Mark unwatched** shows on an episode you've watched. It takes your
+     progress back to the episode before it.
+
+Press <Key name="back" /> to close the menu without changing anything.
+
+{/* screenshot: tv – the episode menu open beside episode 7, showing Mark watched up to here */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The episode menu open beside an episode, with Mark watched up to here"
+  caption="The episode menu."
+/>
+
+### Undo a change
+
+After a change, a notice at the bottom says what AniList now has, such as
+**episode 7 on AniList**. Choose **Undo** on it to put it back.
+
+If the TV is offline, the notice says the change is
+**Sent to AniList when this TV is back online**.
+
+## When AniList and this TV disagree
+
+Sometimes AniList and this TV are at different episodes. Maybe you watched on
+another device. When you press play, Saikou Neo asks
+**AniList and this TV disagree** and shows both:
+
+- **AniList · Recommended** carries on from your AniList progress.
+- **This TV** carries on from where this TV stopped.
+
+Pick one. The other is updated to match.
+
+{/* screenshot: tv – the AniList and this TV disagree dialog with both choices */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="A dialog asking whether to carry on from AniList or from this TV"
+  caption="Choosing where to carry on."
+/>
+
+## Set how AniList updates
+
+To choose what happens on AniList when you finish an episode, go to <SettingPath path="Settings › Account › Update AniList" />. You can choose **Always**, **Ask for each show** or **Off**. Your place is always saved on this TV.
