@@ -36,6 +36,7 @@ const markdown = {
 };
 const required = {
   _headers: '',
+  _redirects: '',
   ...markdown,
   'wiki/api/search': '{}',
   'wiki/api/ask-context': '[]',
@@ -68,6 +69,7 @@ test('reports a missing search index', () => {
   withFixture(
     {
       _headers: '',
+      _redirects: '',
       ...fonts,
       ...markdown,
       'wiki/index.html': '<p>hi</p>',
@@ -118,6 +120,7 @@ test('reports a missing 404 page', () => {
   withFixture(
     {
       _headers: '',
+      _redirects: '',
       ...fonts,
       ...markdown,
       'wiki/index.html': '',
@@ -138,10 +141,30 @@ test('reports a missing headers file', () => {
     'wiki/api/search': '{}',
     'wiki/api/ask-context': '[]',
     'wiki/404.html': '',
+    _redirects: '',
   };
   withFixture(files, (dir) => {
     assert.deepEqual(checkOutput(dir), ['missing headers file: _headers']);
   });
+});
+
+test('reports a missing redirects file', () => {
+  const { _redirects, ...files } = { ...required, 'wiki/index.html': '' };
+  void _redirects;
+  withFixture(files, (dir) => {
+    assert.deepEqual(checkOutput(dir), ['missing redirects file: _redirects']);
+  });
+});
+
+test('flags prefetch folders the browser would miss', () => {
+  withFixture(
+    { ...required, 'wiki/index.html': '', 'wiki/tv/__next.$oc$slug/__PAGE__.txt': '' },
+    (dir) => {
+      assert.deepEqual(checkOutput(dir), [
+        `prefetch folder not flattened: ${join('wiki', 'tv', '__next.$oc$slug')}`,
+      ]);
+    },
+  );
 });
 
 test('flags leftover _not-found output', () => {

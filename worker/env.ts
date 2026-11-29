@@ -7,4 +7,8 @@ export interface Env {
   ASSETS: { fetch(input: Request | URL | string): Promise<Response> };
   AI: { run(model: string, input: object): Promise<unknown> };
   ASK_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> };
+  ASK_BUDGET: {
+    idFromName(name: string): unknown;
+    get(id: unknown): { fetch(input: string): Promise<Response> };
+  };
 }

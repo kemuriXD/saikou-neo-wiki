@@ -73,7 +73,8 @@ breaking older versions of the app.
   network.
 - The app reads at most 50 entries.
 - An entry is skipped if a required field is missing, its ID isn't a valid
-  package name, its ID appears twice, or its `apk` link fails the checks above.
+  package name, an earlier entry has the same ID, or its `apk` link fails the
+  checks above. With duplicate IDs, the first entry is kept.
 - Versions compare part by part as numbers, so `1.10.0` is newer than
   `1.2.0`. A leading `v` is ignored, and `2.0.0-beta.1` comes before `2.0.0`.
 - The `api` field is only a hint. The APK's manifest has the final say.
@@ -86,8 +87,9 @@ as an APK, so one link or short code can point to either.
 When a source is added from a list, the TV remembers the list's link. It
 checks that link when the app starts, at most every 12 hours, and each time
 you open <SettingPath path="Settings › Sources" />. A source shows an update
-when its list has a newer version built for an API this app supports. Nothing
-installs until someone chooses to update.
+when its list has a newer version. If that version needs a newer app, the row
+says so and it can't be installed until the app is updated. Nothing installs
+until someone chooses to update.
 
 A source added from a link to a single APK isn't checked for updates. Keep
 your list's link the same for every release, and point its entries at the

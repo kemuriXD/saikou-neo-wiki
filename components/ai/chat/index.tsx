@@ -5,7 +5,7 @@ import { Tooltip } from '@base-ui/react/tooltip';
 import { useTranslations } from '@fuma-translate/react';
 import type { UIMessage } from 'ai';
 import Link from 'fumadocs-core/link';
-import { buttonVariants } from '../../ui/button';
+import { buttonVariants } from 'fumadocs-ui/components/ui/button';
 import { useSearchContext } from 'fumadocs-ui/contexts/search';
 import { useCopyButton } from 'fumadocs-ui/utils/use-copy-button';
 import {
@@ -13,7 +13,6 @@ import {
   CheckIcon,
   ChevronRightIcon,
   CopyIcon,
-  MessageCircleIcon,
   RefreshCwIcon,
   SearchIcon,
   SquareIcon,
@@ -39,21 +38,13 @@ import { Conversation, Turn } from './conversation';
 import { Markdown } from './markdown';
 import { cn } from '../../../lib/cn';
 
-/** the page a question is asked from, sent as a `data-client` part */
-export interface AIChatClientData {
-  location: string;
-  title: string;
-}
-
 export interface AIChatOptions<Message extends UIMessage = UIMessage> {
   chat: UseChatHelpers<Message>;
-  /** the message to send for a question, defaults to its text with `AIChatClientData` */
-  toMessage?: (text: string) => Parameters<UseChatHelpers<Message>['sendMessage']>[0];
   /** renders a part other than text, such as a tool call, keep it stable so settled messages skip re-rendering */
   renderPart?: (part: Message['parts'][number], live: boolean) => ReactNode;
   /** under the title of a new chat */
-  description?: ReactNode;
-  suggestions?: string[];
+  description: ReactNode;
+  suggestions: string[];
 }
 
 interface ChatState extends AIChatOptions {
@@ -85,7 +76,7 @@ export function AIChatProvider<Message extends UIMessage>({
   const setOpen = onOpenChange ?? setLocalOpen;
   const openState = useMemo(() => ({ open, setOpen }), [open, setOpen]);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const { chat, toMessage } = options as unknown as AIChatOptions;
+  const { chat } = options as unknown as AIChatOptions;
 
   const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
     if (e.key === 'Escape' && open) {
@@ -108,22 +99,7 @@ export function AIChatProvider<Message extends UIMessage>({
         value={{
           ...(options as unknown as AIChatOptions),
           busy: chat.status === 'streaming' || chat.status === 'submitted',
-          send: (text) =>
-            void chat.sendMessage(
-              toMessage?.(text) ?? {
-                role: 'user',
-                parts: [
-                  {
-                    type: 'data-client',
-                    data: {
-                      location: location.href,
-                      title: document.title,
-                    } satisfies AIChatClientData,
-                  },
-                  { type: 'text', text },
-                ],
-              },
-            ),
+          send: (text) => void chat.sendMessage({ text }),
           inputRef,
         }}
       >
@@ -212,19 +188,13 @@ export function AIChatMessages({ className }: { className?: string }) {
             className="mt-1 text-sm text-fd-muted-foreground motion-safe:animate-fd-roll-in"
             style={stagger()}
           >
-            {description ?? t('Answers come from the docs, AI can make mistakes.')}
+            {description}
           </p>
           <ul
             aria-label={t('Suggestions', { note: 'aria-label' })}
             className="mt-4 flex flex-wrap gap-1.5"
           >
-            {(
-              suggestions ?? [
-                t('Summarize this page'),
-                t('How do I get started?'),
-                t('What can I customize?'),
-              ]
-            ).map((question) => (
+            {suggestions.map((question) => (
               <li key={question} className="motion-safe:animate-fd-roll-in" style={stagger(100)}>
                 <button
                   type="button"
@@ -376,57 +346,6 @@ export function AIChatInput({ className }: { className?: string }) {
         />
       </button>
     </form>
-  );
-}
-
-/** a floating button that toggles the chat */
-export function AIChatTrigger({ className }: { className?: string }) {
-  const { open, setOpen } = useAIChat();
-  const t = useTranslations({ note: 'AI chat' });
-
-  return (
-    <button
-      type="button"
-      aria-expanded={open}
-      className={cn(
-        buttonVariants({ variant: 'secondary' }),
-        'fixed inset-e-[calc(--spacing(4)+var(--removed-body-scroll-bar-size,0px))] bottom-4 z-20 gap-2 rounded-2xl text-fd-muted-foreground shadow-lg transition-[translate,opacity] motion-reduce:transition-none',
-        open && 'translate-y-10 opacity-0',
-        className,
-      )}
-      inert={open}
-      onClick={() => setOpen(!open)}
-    >
-      <MessageCircleIcon aria-hidden className="size-4.5" />
-      {t('Ask AI')}
-    </button>
-  );
-}
-
-export function AIChatSources({
-  sources,
-}: {
-  sources: { url: string; title?: string | null; label?: string | null }[];
-}) {
-  const t = useTranslations({ note: 'AI chat' });
-  if (sources.length === 0) return null;
-
-  return (
-    <ol aria-label={t('Sources', { note: 'aria-label' })} className="flex flex-wrap gap-1.5">
-      {sources.map((source, i) => (
-        <li key={i} className="motion-safe:animate-fd-roll-in" style={stagger()}>
-          <Link
-            href={source.url}
-            className="flex h-7 max-w-56 items-center gap-1.5 rounded-lg border bg-fd-card ps-1.5 pe-2 text-xs text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
-          >
-            <span className="flex h-4.5 min-w-4.5 shrink-0 items-center justify-center rounded-md bg-fd-secondary px-1 font-mono text-[10.5px] tabular-nums">
-              {source.label ?? i + 1}
-            </span>
-            <span className="truncate">{source.title ?? source.url}</span>
-          </Link>
-        </li>
-      ))}
-    </ol>
   );
 }
 

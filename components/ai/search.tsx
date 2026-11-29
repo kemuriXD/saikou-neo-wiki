@@ -1,19 +1,22 @@
 'use client';
 import { useChat } from '@ai-sdk/react';
-import { DefaultChatTransport, type InferUITool, type Tool, type UIMessage } from 'ai';
-import { type AIChatClientData, AIChatPanel, AIChatProvider, AIChatSearch } from './chat';
+import {
+  DefaultChatTransport,
+  type InferUITool,
+  type Tool,
+  type UIDataTypes,
+  type UIMessage,
+} from 'ai';
+import { AIChatPanel, AIChatProvider, AIChatSearch } from './chat';
 import { withBase } from '@/lib/base-path.mjs';
+import { messagesToSend } from '@/lib/chat-request';
 
 export type SearchTool = Tool<
   { query: string; limit: number },
   { doc?: { url: string; title: string } | null }[]
 >;
 
-export type ChatUIMessage = UIMessage<
-  never,
-  { client: AIChatClientData },
-  { search: InferUITool<SearchTool> }
->;
+export type ChatUIMessage = UIMessage<never, UIDataTypes, { search: InferUITool<SearchTool> }>;
 
 const suggestions = [
   'How do I install the app?',
@@ -36,6 +39,9 @@ export default function AIChat({
     transport: new DefaultChatTransport({
       // The chat client doesn't add Next's basePath.
       api: withBase('/api/chat'),
+      prepareSendMessagesRequest: ({ id, messages }) => ({
+        body: { id, messages: messagesToSend(messages) },
+      }),
     }),
   });
 

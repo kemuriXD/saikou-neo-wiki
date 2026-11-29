@@ -27,6 +27,12 @@
       "simple": { "limit": 5, "period": 60 }
     }
   ],
+  // One counter for the whole site caps Ask AI answers a day (worker/budget.ts), so
+  // the model's cost has a ceiling even if the account moves off the Free plan.
+  "durable_objects": {
+    "bindings": [{ "name": "ASK_BUDGET", "class_name": "AskBudget" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AskBudget"] }],
   // workers.dev only, with no preview URLs. The saikou.tv routes come with go live.
   "workers_dev": true,
   "preview_urls": false,
