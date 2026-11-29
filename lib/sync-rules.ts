@@ -184,16 +184,16 @@ export const STATUS_LABELS: Record<Start, string> = {
 };
 
 export const WATCH_LABELS: Record<Watch, string> = {
-  stopped: 'Stopped before 80% of an episode',
-  new: 'Finished a new episode that isn’t the last',
-  last: 'Finished the last episode of a show that has finished airing',
-  firstAgain: 'Finished episode 1 again',
-  counted: 'Finished another episode that’s already counted',
+  stopped: 'Less than 80% of an episode',
+  new: 'A new episode, not the last',
+  last: 'The last episode',
+  firstAgain: 'Episode 1 again',
+  counted: 'An episode already counted',
 };
 
 export interface Description {
   headline: string;
-  details: string[];
+  detail: string;
 }
 
 const FILM_LINE = 'A film watched again stays Completed, and its rewatch count goes up by 1.';
@@ -204,33 +204,36 @@ function whyNothing(start: Start, watch: Watch): string {
   return 'Progress only goes up.';
 }
 
-/** The words the table shows for one combination. */
+/** The words SyncRules shows for one combination. */
 export function describeOutcome(start: Start, watch: Watch): Description {
   const outcome = syncOutcome(start, watch);
   const film = outcome.film ? [FILM_LINE] : [];
   if (!outcome.possible) {
     return {
-      headline: 'Can’t happen',
-      details: ['Nothing is counted yet on a show that isn’t on your list.'],
+      headline: 'This can’t happen',
+      detail: 'Nothing is counted yet on a show that isn’t on your list.',
     };
   }
   if (!outcome.changes) {
-    return { headline: 'Nothing changes', details: [whyNothing(start, watch), ...film] };
+    return {
+      headline: 'AniList doesn’t change',
+      detail: [whyNothing(start, watch), ...film].join(' '),
+    };
   }
   const headline =
     start === 'NONE'
-      ? `Added as ${STATUS_LABELS[outcome.status ?? 'WATCHING']}`
+      ? `AniList adds it as ${STATUS_LABELS[outcome.status ?? 'WATCHING']}`
       : outcome.status
-        ? `Becomes ${STATUS_LABELS[outcome.status]}`
-        : `Stays ${STATUS_LABELS[start]}`;
+        ? `AniList becomes ${STATUS_LABELS[outcome.status]}`
+        : `AniList stays ${STATUS_LABELS[start]}`;
   const details: string[] = [];
   if (outcome.progress === 'up') details.push('Progress goes up to the episode you watched.');
   if (outcome.progress === 'restart') details.push('Progress starts again at 1.');
-  if (outcome.startDate === 'today') details.push('Start date is set to today.');
+  if (outcome.startDate === 'today') details.push('The start date is set to today.');
   if (outcome.startDate === 'today-if-empty') {
-    details.push('Start date is set to today, if it has none.');
+    details.push('The start date is set to today, if it has none.');
   }
-  if (outcome.finishDate === 'today') details.push('Finish date is set to today.');
-  if (outcome.rewatches === 'plus-one') details.push('Rewatch count goes up by 1.');
-  return { headline, details: [...details, ...film] };
+  if (outcome.finishDate === 'today') details.push('The finish date is set to today.');
+  if (outcome.rewatches === 'plus-one') details.push('The rewatch count goes up by 1.');
+  return { headline, detail: [...details, ...film].join(' ') };
 }

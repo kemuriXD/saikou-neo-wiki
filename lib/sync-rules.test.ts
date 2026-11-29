@@ -97,34 +97,39 @@ test('every combination has a description', () => {
   for (const start of STARTS) {
     for (const watch of WATCHES) {
       const text = describeOutcome(start, watch);
-      assert.ok(text.headline.length > 0, `${start} ${watch}`);
+      assert.ok(text.headline.length > 0 && text.detail.length > 0, `${start} ${watch}`);
     }
   }
 });
 
 test('describes a change step by step', () => {
   assert.deepEqual(describeOutcome('PAUSED', 'last'), {
-    headline: 'Becomes Completed',
-    details: [
-      'Progress goes up to the episode you watched.',
-      'Start date is set to today, if it has none.',
-      'Finish date is set to today.',
-    ],
+    headline: 'AniList becomes Completed',
+    detail:
+      'Progress goes up to the episode you watched. The start date is set to today, if it has none. The finish date is set to today.',
   });
 });
 
+test('names the status a new entry gets', () => {
+  assert.equal(describeOutcome('NONE', 'new').headline, 'AniList adds it as Watching');
+  assert.equal(describeOutcome('WATCHING', 'new').headline, 'AniList stays Watching');
+});
+
 test('says why nothing changes', () => {
-  assert.equal(describeOutcome('WATCHING', 'counted').headline, 'Nothing changes');
-  assert.deepEqual(describeOutcome('WATCHING', 'counted').details, ['Progress only goes up.']);
-  assert.deepEqual(describeOutcome('COMPLETED', 'stopped').details, [
+  assert.deepEqual(describeOutcome('WATCHING', 'counted'), {
+    headline: 'AniList doesn’t change',
+    detail: 'Progress only goes up.',
+  });
+  assert.equal(
+    describeOutcome('COMPLETED', 'stopped').detail,
     'An episode counts once 80% of it has played.',
-  ]);
+  );
 });
 
 test('adds the film case to a Completed show', () => {
   const text = describeOutcome('COMPLETED', 'firstAgain');
-  assert.equal(text.headline, 'Becomes Rewatching');
-  assert.ok(text.details.some((line) => line.startsWith('A film')));
+  assert.equal(text.headline, 'AniList becomes Rewatching');
+  assert.match(text.detail, /A film watched again stays Completed/);
 });
 
 // The port itself, against cases from the app's own tests.
