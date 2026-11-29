@@ -1,0 +1,87 @@
+---
+title: First launch
+description: What the TV and the phone show the first time you open Saikou Neo.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+
+For now there's no setup to go through. The TV opens straight to Home, and you
+can browse right away.
+
+<Callout title="First-launch setup is coming">
+  A short setup the first time you open the app is planned <Planned />. This page will cover it once
+  it's built.
+</Callout>
+
+## On the TV
+
+<Steps>
+<Step>
+
+### Home opens
+
+Home shows a featured show at the top, then rows such as Trending, This
+season and Popular. Use <Key name="up" /> <Key name="down" /> <Key name="left" />
+
+<Key name="right" /> to move and <Key name="ok" /> to open a show.
+
+{/* screenshot: tv – Home on first launch, signed out, spotlight with Play and Details, rows below */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The Home screen on the TV"
+  caption="Home, the first time you open the app."
+/>
+
+</Step>
+<Step>
+
+### Find the rail
+
+Press <Key name="left" /> to open the rail on the left. It has Search, Home,
+Discover, Schedule, Settings and Profile.
+
+{/* screenshot: tv – the rail open on Home, with Search, Home, Discover, Schedule, Settings and Profile */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The rail open on the left of Home"
+  caption="The rail takes you to every section."
+/>
+
+</Step>
+<Step>
+
+### Sign in when you're ready
+
+You don't need an account to browse or watch. To sync your AniList list, [sign
+in with your phone](/get-started/sign-in). Your lists in Profile <Planned />
+come after that.
+
+</Step>
+</Steps>
+
+If the TV has no internet, Home says **No internet connection**. It tries
+again by itself every 30 seconds, or choose Network settings to fix the
+connection.
+
+## On the phone
+
+The phone opens on **Sign in here. Watch on your TV.** It has one button, Sign
+in with AniList. That's the next step: [sign in by pairing your
+phone](/get-started/sign-in).
+
+{/* screenshot: phone – the companion's welcome screen with Sign in with AniList */}
+
+<DeviceFrame
+  device="phone"
+  src="/screens/sample-phone.svg"
+  alt="The phone companion's welcome screen"
+  caption="The phone's first screen."
+/>
+
+## Keys you'll use
+
+<Remote keys="dpad ok back" />

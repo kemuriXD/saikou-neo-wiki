@@ -1,0 +1,143 @@
+---
+title: Add your first source
+description: Add a source on the TV with its link or short code, or send it from your phone.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+
+Sources are extensions that find streams for the anime you pick. The app comes
+with none, so you add your own. These steps use a source called Example source.
+
+## Before you start
+
+- You have the link or short code that came with the source. A link must start
+  with `https://`.
+- Only add sources you trust. They run inside the app, with its permissions.
+- Saikou Neo doesn't make or endorse sources. [Read the
+  disclaimer](https://github.com/kemuriXD/saikou-neo/blob/main/DISCLAIMER.md)
+  before you add one.
+
+## Add the source
+
+<Tabs items={['On the TV', 'From your phone']}>
+<Tab value="On the TV">
+
+<Steps>
+<Step>
+
+<h3>Open Sources</h3>
+
+Go to <SettingPath path="Settings › Sources › Add a source" /> and press <Key name="ok" />.
+
+</Step>
+<Step>
+
+<h3>Enter the link or code</h3>
+
+Type the link or short code into Link or code, then choose Add. The TV shows
+Checking… while it looks at the link.
+
+{/* screenshot: tv – Add a source with "Link or code" filled in and Add focused */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The Add a source panel on the TV"
+  caption="Enter the link or short code that came with the source."
+/>
+
+</Step>
+<Step>
+
+<h3>Pick from a list</h3>
+
+If the link leads to a list, the TV shows Choose sources. Tick the ones you
+want, then choose Add.
+
+</Step>
+<Step>
+
+<h3>Check it works</h3>
+
+Example source now shows under Installed. Choose Check beside it. When it
+passes, the TV says **This source works**.
+
+{/* screenshot: tv – Settings › Sources with Example source under Installed and the "This source works" result */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="Example source under Installed, with a passed check"
+  caption="A source that passed its check."
+/>
+
+</Step>
+</Steps>
+
+</Tab>
+<Tab value="From your phone">
+
+Typing a link is easier on your phone. Your phone needs to be [paired with the
+TV](/get-started/sign-in) first.
+
+<Steps>
+<Step>
+
+<h3>Open Add from my phone on the TV</h3>
+
+Go to <SettingPath path="Settings › Sources › Add from my phone" />. The TV
+shows a code.
+
+</Step>
+<Step>
+
+<h3>Scan it on your phone</h3>
+
+On your phone, open your TV's options under Your TVs and choose Send a source.
+Point the camera at the code on the TV.
+
+</Step>
+<Step>
+
+<h3>Check that the codes match</h3>
+
+If the numbers are exactly the same, choose It matches on your phone and on
+the TV.
+
+</Step>
+<Step>
+
+<h3>Paste the link</h3>
+
+On your phone, paste the link or code and choose Check link. Tick the sources
+you want and choose Send to TV.
+
+{/* screenshot: phone – Pick sources with Example source ticked and the Send button */}
+
+<DeviceFrame
+  device="phone"
+  src="/screens/sample-phone.svg"
+  alt="The phone's Pick sources screen with Example source ticked"
+  caption="Tick the sources to send."
+/>
+
+</Step>
+<Step>
+
+<h3>Install on the TV</h3>
+
+The TV lists what's arriving. Nothing installs until you choose Install.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## If it doesn't work
+
+- **No source has that code.** Check the code and try again.
+- **That link isn't secure.** Use a link that starts with `https://`.
+- **Can't use this source.** It was built for another version of Saikou Neo.
+  Update the app or get a newer version of the source.

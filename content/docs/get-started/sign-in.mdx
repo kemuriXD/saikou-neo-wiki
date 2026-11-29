@@ -1,0 +1,145 @@
+---
+title: Sign in by pairing your phone
+description: Sign in to AniList on your phone, then pair your TV with a code.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
+
+You sign in on your phone, not with the remote. The TV shows a code, your phone
+confirms it, and the TV is signed in.
+
+## Before you start
+
+- Your TV and your phone are on the same Wi-Fi. They talk to each other
+  directly, with no server in between.
+- Saikou Neo is [installed on your phone](/get-started/install-phone).
+- You have an AniList account. You can make one while you sign in.
+
+## Sign in on your phone
+
+<Steps>
+<Step>
+
+### Choose Sign in with AniList
+
+Open Saikou Neo on your phone and choose Sign in with AniList. It opens
+anilist.co in your browser. Saikou Neo never sees your password.
+
+</Step>
+<Step>
+
+### Approve it on AniList
+
+Sign in on anilist.co and approve Saikou Neo. The phone comes back and shows
+**Signed in as** your AniList name.
+
+{/* screenshot: phone – "Signed in as <name>" with the Pair a TV button */}
+
+<DeviceFrame
+  device="phone"
+  src="/screens/sample-phone.svg"
+  alt="The phone showing it's signed in, with Pair a TV"
+  caption="Signed in. Pair a TV next."
+/>
+
+</Step>
+</Steps>
+
+## Pair your TV
+
+<Steps>
+<Step>
+
+### Open sign-in on the TV
+
+On the TV, go to <SettingPath path="Settings › Account › Sign in with your phone" />
+and press <Key name="ok" />. You can also choose Sign in with AniList in Profile.
+
+</Step>
+<Step>
+
+### Scan or type the code
+
+The TV shows a QR code and a 6-character code. The code lasts 10 minutes.
+
+<Tabs items={['Scan the code', 'Type the code']}>
+  <Tab value="Scan the code">
+    On your phone, choose Pair a TV, then point the camera at the QR code. It scans on its own.
+  </Tab>
+  <Tab value="Type the code">
+    On your phone, choose Pair a TV, then Type the code instead. Enter the 6 characters under the QR
+    code and choose Connect.
+  </Tab>
+</Tabs>
+
+{/* screenshot: tv – "Use your phone to sign in to AniList" with the QR code and the 6-character code */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The TV showing a QR code and a 6-character code"
+  caption="The TV shows a QR code and a 6-character code."
+/>
+
+</Step>
+<Step>
+
+### Check that the codes match
+
+Your phone and the TV both show a check code. If the numbers are exactly the
+same, choose It matches on your phone.
+
+<Callout type="warn" title="If the check codes don't match, stop">
+  Choose It doesn't match instead. Someone nearby may be trying to pair with your TV. Start again
+  from the TV.
+</Callout>
+
+</Step>
+<Step>
+
+### You're signed in
+
+The TV says **This TV is signed in to AniList**. Choose Go to Home. Your phone
+shows the TV under Your TVs.
+
+{/* screenshot: tv – "This TV is signed in to AniList" with Go to Home */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The TV confirming it's signed in to AniList"
+  caption="The TV is signed in."
+/>
+
+</Step>
+</Steps>
+
+To sign the TV out later, go to <SettingPath path="Settings › Account › Sign out" />.
+Your phone and any other TVs stay signed in.
+
+## If it doesn't work
+
+<Accordions>
+  <Accordion title="Couldn't reach the TV">
+    Make sure the phone and the TV are on the same Wi-Fi, and the TV is still showing its code. Then
+    choose Try again on the phone.
+  </Accordion>
+  <Accordion title="This code has expired">
+    Codes last 10 minutes. On the TV, choose Get a new code, then scan it or type it on your phone.
+  </Accordion>
+  <Accordion title="Pairing stopped">
+    Nothing was sent to the TV. Choose Get a new code on the TV to try again.
+  </Accordion>
+  <Accordion title="The TV stopped waiting">
+    The codes weren't checked in time. The TV still shows its code, so choose Try again on the
+    phone.
+  </Accordion>
+  <Accordion title="Camera access is off">
+    Let Saikou Neo use the camera in your phone's settings, or choose Type the code instead.
+  </Accordion>
+  <Accordion title="Can't sign in yet">
+    The TV isn't on a network. Connect it to Wi-Fi or a cable, on the same network as your phone.
+  </Accordion>
+</Accordions>

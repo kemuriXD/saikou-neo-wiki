@@ -1,0 +1,139 @@
+---
+title: Install on your TV
+description: Pick a release channel and install Saikou Neo on an Android TV or a Fire TV with Downloader.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+
+Saikou Neo isn't in the Google Play Store or the Amazon Appstore. You install
+it with Downloader, a free app that downloads files on your TV. It takes a few
+minutes and you only need the remote.
+
+## Pick a channel
+
+| Channel | Link                                         | What you get                                      |
+| ------- | -------------------------------------------- | ------------------------------------------------- |
+| Stable  | [saikou.tv/stable](https://saikou.tv/stable) | Tested releases. Start here.                      |
+| Beta    | [saikou.tv/beta](https://saikou.tv/beta)     | New features before Stable. Expect some bugs.     |
+| Alpha   | [saikou.tv/alpha](https://saikou.tv/alpha)   | The newest builds, for testing. Things may break. |
+
+Stable is its own app, so test builds never touch it. You can keep Stable and a
+test build on the same TV.
+
+Alpha and Beta are the same app. A newer Alpha or Beta build installs over the
+one you have, and keeps your settings and sources.
+
+Each channel also has a short Downloader code, so you don't have to type the
+link <Planned>The Downloader codes aren't out yet. Use the link for now.</Planned>.
+
+## Install with Downloader
+
+<Tabs items={['Android TV', 'Fire TV']}>
+<Tab value="Android TV">
+
+<Steps>
+<Step>
+
+<h3>Get Downloader</h3>
+
+Open the Google Play Store on your TV, search for Downloader and install it.
+
+</Step>
+<Step>
+
+<h3>Enter the link</h3>
+
+Open Downloader and enter the link for your channel, such as `saikou.tv/stable`,
+or its Downloader code. Choose Go. Downloader downloads the APK.
+
+{/* screenshot: tv – Downloader on Android TV with saikou.tv/stable typed in and Go focused */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="Downloader with the Saikou Neo link typed in"
+  caption="Enter the link or code for your channel."
+/>
+
+</Step>
+<Step>
+
+<h3>Allow the install</h3>
+
+Android asks whether Downloader may install unknown apps. Turn it on, go back,
+then choose Install.
+
+</Step>
+<Step>
+
+<h3>Open Saikou Neo</h3>
+
+Choose Open, or find Saikou Neo with your other apps. Downloader offers to
+delete the APK afterwards. You can let it.
+
+</Step>
+</Steps>
+
+</Tab>
+<Tab value="Fire TV">
+
+<Steps>
+<Step>
+
+<h3>Get Downloader</h3>
+
+On the Fire TV, search for Downloader and install it from the Appstore.
+
+</Step>
+<Step>
+
+<h3>Turn on developer options</h3>
+
+Open Settings › My Fire TV › About. Select your Fire TV's name seven times,
+until it says you're a developer.
+
+</Step>
+<Step>
+
+<h3>Let Downloader install apps</h3>
+
+Go back to My Fire TV and open Developer options › Install unknown apps. Turn
+it on for Downloader.
+
+</Step>
+<Step>
+
+<h3>Enter the link</h3>
+
+Open Downloader and enter the link for your channel, such as `saikou.tv/stable`,
+or its Downloader code. Choose Go, then Install when the Fire TV asks.
+
+{/* screenshot: firetv – Downloader on Fire TV with saikou.tv/stable typed in and Go focused */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="Downloader on a Fire TV with the Saikou Neo link typed in"
+  caption="Enter the link or code for your channel."
+/>
+
+</Step>
+<Step>
+
+<h3>Open Saikou Neo</h3>
+
+Choose Open. Later, find it in Your Apps & Channels. See [Fire TV
+tips](/get-started/fire-tv-tips) to move it to the front.
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+## Updating
+
+To update, enter the same link or code in Downloader and install over the app
+you have. Your settings, sign-in and sources stay. Updates from inside the app
+are planned <Planned />.

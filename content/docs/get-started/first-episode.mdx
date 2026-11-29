@@ -1,0 +1,82 @@
+---
+title: Watch your first episode
+description: Pick a show, an episode and a server, then press play.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+
+The app picks the show and the episode. Your sources find the servers that can
+play it.
+
+## Before you start
+
+- You've [added a source](/get-started/first-source). Without one, the TV says
+  **No sources installed yet** when you pick an episode.
+
+## Play an episode
+
+<Steps>
+<Step>
+
+### Pick a show
+
+On Home, move to a show and press <Key name="ok" />. Its Details page opens.
+You can also find a show with Search.
+
+</Step>
+<Step>
+
+### Pick an episode
+
+Move down to Episodes and choose the episode you want.
+
+{/* screenshot: tv – Details with the Episodes list, episode 1 focused */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="A show's Details page with its Episodes list"
+  caption="Pick an episode from Episodes."
+/>
+
+</Step>
+<Step>
+
+### Pick a server
+
+Your sources are on the left and the focused one's servers are on the right.
+All, Sub and Dub at the top filter the servers. Choose a server to play it.
+
+{/* screenshot: tv – the streams page, Example source on the left and its servers on the right, All selected */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="Sources on the left and their servers on the right"
+  caption="Choose a server to start playing."
+/>
+
+</Step>
+<Step>
+
+### Watch
+
+Press <Key name="play-pause" /> or <Key name="ok" /> to pause, and <Key name="back" />
+to leave the player. Next time, Details shows Resume so you carry on where you
+stopped.
+
+</Step>
+</Steps>
+
+## If it doesn't work
+
+- **No servers for this episode.** Choose Retry, or pick another source on the
+  left.
+- **No source could play this episode.** Choose Try again, or Back to episodes
+  to pick another one.
+- **No Dub yet for episode 1.** Your sources only have Sub for it. Change Sub or
+  Dub in <SettingPath path="Settings › Playback" />.
+
+## Keys in the player
+
+<Remote keys="dpad ok back play-pause" />
