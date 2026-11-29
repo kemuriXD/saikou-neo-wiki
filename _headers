@@ -1,4 +1,14 @@
 # Response headers for the Worker's static assets. Copied to dist/ by the build.
+
+# Every page: no framing by other sites, no MIME sniffing, and only the origin
+# goes to other sites in the Referer header.
+/wiki/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
 /wiki/api/search
   Content-Type: application/json; charset=utf-8
 

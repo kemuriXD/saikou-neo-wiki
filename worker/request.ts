@@ -3,7 +3,7 @@
 import { HISTORY_LIMIT } from './context.ts';
 
 export const MAX_QUESTION = 500;
-const MAX_EARLIER = 1000;
+export const MAX_EARLIER = 1000;
 
 interface Turn {
   role: 'user' | 'assistant';

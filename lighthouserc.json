@@ -2,7 +2,11 @@
   "ci": {
     "collect": {
       "staticDistDir": "dist",
-      "url": ["http://localhost/wiki"],
+      "url": [
+        "http://localhost/wiki",
+        "http://localhost/wiki/get-started/install-tv.html",
+        "http://localhost/wiki/help/error-messages.html"
+      ],
       "numberOfRuns": 3
     },
     "assert": {

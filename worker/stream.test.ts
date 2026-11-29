@@ -68,3 +68,31 @@ test('toUIStream ends with an error part when the answer breaks off', async () =
   assert.ok(error);
   assert.doesNotMatch(error.errorText, /gone/);
 });
+
+test('toUIStream stops reading the model when the reader cancels', async () => {
+  let cancelled = false;
+  const ai = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      controller.enqueue(new TextEncoder().encode('data: {"response":"more "}\n\n'));
+    },
+    cancel() {
+      cancelled = true;
+    },
+  });
+  const reader = toUIStream(ai, sources, 'How do I pair?').getReader();
+  await reader.read();
+  await reader.cancel();
+  assert.equal(cancelled, true);
+});
+
+test('toUIStream sends number chunks from the model as text', async () => {
+  const ai = streamOf([
+    'data: {"response":"It lasts "}\n\n',
+    'data: {"response":10}\n\n',
+    'data: [DONE]\n\n',
+  ]);
+  const deltas = (await events(toUIStream(ai, sources, 'How long?')))
+    .filter((e) => e !== '[DONE]' && e.type === 'text-delta')
+    .map((e) => e.delta);
+  assert.deepEqual(deltas, ['It lasts ', '10']);
+});

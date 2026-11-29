@@ -6,6 +6,8 @@ import { readHistory } from './request.ts';
 import { MODEL, type Env } from './env.ts';
 import { toUIStream } from './stream.ts';
 
+export { AskBudget } from './budget.ts';
+
 const CHAT_PATH = '/wiki/api/chat';
 const CONTEXT_PATH = '/wiki/api/ask-context';
 const MAX_BODY = 32_000;
@@ -95,9 +97,10 @@ function limitKey(ip: string) {
 async function answer(request: Request, env: Env, url: URL) {
   if (request.method !== 'POST') return reply(405, MESSAGES.method, { allow: 'POST' });
 
-  // Browsers send Origin on POST. A different site isn't allowed to use this endpoint.
+  // Browsers always send Origin on POST. Only the help site itself may use this
+  // endpoint, so requests from other sites or from scripts without one are refused.
   const origin = request.headers.get('origin');
-  if (origin && hostOf(origin) !== url.host) return reply(403, MESSAGES.site);
+  if (!origin || hostOf(origin) !== url.host) return reply(403, MESSAGES.site);
 
   const length = Number(request.headers.get('content-length') ?? 0);
   if (length > MAX_BODY) return reply(413, MESSAGES.size);
@@ -116,6 +119,11 @@ async function answer(request: Request, env: Env, url: URL) {
   const key = limitKey(request.headers.get('cf-connecting-ip') ?? 'unknown');
   const { success } = await env.ASK_LIMIT.limit({ key });
   if (!success) return reply(429, MESSAGES.limited, { 'retry-after': '60' });
+
+  // The site-wide cap for the day, checked last so refused requests don't use it up.
+  const budget = env.ASK_BUDGET.get(env.ASK_BUDGET.idFromName('all'));
+  const taken = await budget.fetch('https://budget/take');
+  if (taken.status !== 204) return reply(503, MESSAGES.allocation, { 'retry-after': '3600' });
 
   try {
     const pages = pickPages(await loadPages(env, url), read.question);

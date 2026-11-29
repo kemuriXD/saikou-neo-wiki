@@ -7,8 +7,15 @@ const pages = [
   { url: '/pair', title: 'Pair your phone', description: '', text: 'Scan the code to pair.' },
 ];
 
-function fakeEnv(overrides: Partial<{ limited: boolean; aiError: Error }> = {}) {
-  const calls = { ai: [] as unknown[], assets: [] as string[], limitKeys: [] as string[] };
+function fakeEnv(
+  overrides: Partial<{ limited: boolean; aiError: Error; budgetUsed: boolean }> = {},
+) {
+  const calls = {
+    ai: [] as unknown[],
+    assets: [] as string[],
+    limitKeys: [] as string[],
+    budget: 0,
+  };
   const env: Env = {
     ASSETS: {
       async fetch(input) {
@@ -31,6 +38,15 @@ function fakeEnv(overrides: Partial<{ limited: boolean; aiError: Error }> = {}) 
         return { success: !overrides.limited };
       },
     },
+    ASK_BUDGET: {
+      idFromName: (name) => name,
+      get: () => ({
+        async fetch() {
+          calls.budget++;
+          return new Response(null, { status: overrides.budgetUsed ? 429 : 204 });
+        },
+      }),
+    },
   };
   return { env, calls };
 }
@@ -43,6 +59,7 @@ function ask(body: unknown, init: RequestInit & { headers?: Record<string, strin
     headers: {
       'content-type': 'application/json',
       'cf-connecting-ip': '203.0.113.9',
+      origin: 'https://wiki.example',
       ...init.headers,
     },
   });
@@ -68,6 +85,7 @@ test('a question streams an answer from the chosen model with the pages used', a
   assert.match(body, /Scan it\./);
   assert.match(body, /"\/pair"/);
   assert.deepEqual(calls.limitKeys, ['203.0.113.9']);
+  assert.equal(calls.budget, 1);
   const call = calls.ai[0] as { model: string; input: { stream: boolean; max_tokens: number } };
   assert.equal(call.model, MODEL);
   assert.equal(call.input.stream, true);
@@ -90,6 +108,26 @@ test('requests from other sites are refused', async () => {
   assert.equal(calls.ai.length, 0);
 });
 
+test('requests with no Origin are refused', async () => {
+  const { env, calls } = fakeEnv();
+  const request = new Request('https://wiki.example/wiki/api/chat', {
+    method: 'POST',
+    body: JSON.stringify(question),
+  });
+  assert.equal((await worker.fetch(request, env)).status, 403);
+  assert.equal(calls.ai.length, 0);
+});
+
+test('once the daily answers are used up, questions get a 503 that points to search', async () => {
+  const { env, calls } = fakeEnv({ budgetUsed: true });
+  const response = await worker.fetch(ask(question), env);
+  assert.equal(response.status, 503);
+  const text = await response.text();
+  assert.match(text, /today/i);
+  assert.match(text, /search/i);
+  assert.equal(calls.ai.length, 0);
+});
+
 test('large bodies are refused before reading', async () => {
   const { env, calls } = fakeEnv();
   const response = await worker.fetch(ask({ messages: [], pad: 'x'.repeat(40_000) }), env);
@@ -99,7 +137,11 @@ test('large bodies are refused before reading', async () => {
 
 test('bad JSON gets a 400', async () => {
   const { env } = fakeEnv();
-  const request = new Request('https://wiki.example/wiki/api/chat', { method: 'POST', body: '{' });
+  const request = new Request('https://wiki.example/wiki/api/chat', {
+    method: 'POST',
+    body: '{',
+    headers: { origin: 'https://wiki.example' },
+  });
   assert.equal((await worker.fetch(request, env)).status, 400);
 });
 
@@ -151,6 +193,7 @@ test('a large body without a length header is cut off', async () => {
   const request = new Request('https://wiki.example/wiki/api/chat', {
     method: 'POST',
     body,
+    headers: { origin: 'https://wiki.example' },
     duplex: 'half',
   } as RequestInit);
   const response = await worker.fetch(request, env);

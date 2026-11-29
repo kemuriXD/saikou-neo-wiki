@@ -20,7 +20,19 @@ npm run build
 npm run deploy
 ```
 
-The Lighthouse workflow checks the home page on every pull request with a mobile profile. Accessibility must score 100. A performance score under 90 shows a warning.
+## Ask AI
+
+Ask AI answers reader questions from the help pages with a Workers AI model. Only `POST /wiki/api/chat` runs Worker code. Everything else is a static file. It uses these bindings from `wrangler.jsonc`:
+
+- `AI`: the model.
+- `ASK_LIMIT`: five questions a minute from each visitor.
+- `ASK_BUDGET`: a Durable Object that caps answers for the whole site at 400 a day (see `worker/budget.ts`). The count starts again at 00:00 UTC.
+
+`npm run dev` serves the pages but not the chat endpoint, so Ask AI shows an error there. To try it, sign in with `npx wrangler login` and run `npm run preview`. It builds the site and runs the Worker with `wrangler dev`. The model runs remotely, so questions asked in preview count towards the account's real daily Workers AI allowance.
+
+## Checks
+
+The Lighthouse workflow checks the home page, a page with device frames and the error lookup on every pull request with a mobile profile. Accessibility must score 100. A performance score under 90 shows a warning. CI also bundles the Worker with `wrangler deploy --dry-run` and checks links inside the site. A weekly workflow checks links to other sites.
 
 ## Licence
 

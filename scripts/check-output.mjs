@@ -8,6 +8,7 @@ import { join, relative } from 'node:path';
 import { argv, exit } from 'node:process';
 import { basePath as BASE } from '../lib/base-path.mjs';
 import { fontFiles } from './copy-fonts.mjs';
+import { segmentFolders } from './flatten-segments.mjs';
 
 const REQUIRED = [
   ['home page', 'wiki/index.html'],
@@ -15,6 +16,7 @@ const REQUIRED = [
   ['search index', 'wiki/api/search'],
   ['Ask AI page text', 'wiki/api/ask-context'],
   ['headers file', '_headers'],
+  ['redirects file', '_redirects'],
   ['page index', 'wiki/llms.txt'],
   ['full text', 'wiki/llms-full.txt'],
   ['home page Markdown', 'wiki/index.md'],
@@ -48,6 +50,11 @@ export function checkOutput(dir) {
       if (name.startsWith('_not-found') || name === 'md') {
         problems.push(`leftover output: wiki/${name}`);
       }
+    }
+  }
+  if (existsSync(wiki)) {
+    for (const folder of segmentFolders(wiki)) {
+      problems.push(`prefetch folder not flattened: ${relative(dir, folder)}`);
     }
   }
   for (const file of htmlFiles(dir)) {
