@@ -24,12 +24,10 @@ the rest of the app.
 
 <DeviceFrame
   device="tv"
-  src="/screens/sample-tv.svg"
-  alt="The player controls over a playing video"
+  src="/screens/watching/player-controls.webp"
+  alt="The player controls over a playing video: the bar with the time and Ends clock, the buttons under it and the Next card on the right"
   caption="The bar, with the buttons under it."
 />
-
-{/* screenshot: tv – the player with its controls up over a playing episode: the bar with the time and "Ends" clock, and the Pause, Episodes, Audio and subtitles, quality and speed buttons, with the Next card on the right */}
 
 The top left shows the show and episode. The top right shows the clock and
 what's playing: the source, the server, the video size and Sub, Dub or Hard
@@ -65,7 +63,12 @@ While you pick, the time you'd jump to shows over the bar. Then:
 - <Key name="ok" /> jumps there.
 - <Key name="back" /> stays where you were.
 
-{/* screenshot: tv – the player while scrubbing: the jump time over the bar, such as "12:30 · +5:00", and the hints "OK jump here", "Back stay at", "Hold scrub faster" */}
+<DeviceFrame
+  device="tv"
+  src="/screens/watching/player-scrub.webp"
+  alt="The player while picking a spot: the jump time over the bar and the hints OK jump here, Back stay at, Hold scrub faster"
+  caption="Picking a spot on the bar."
+/>
 
 ## The side panel
 
@@ -83,12 +86,10 @@ A choice takes effect as soon as you pick it, and the panel stays open. Use <Key
 
 <DeviceFrame
   device="tv"
-  src="/screens/sample-tv.svg"
-  alt="The side panel open on Audio and subtitles"
+  src="/screens/watching/player-side-panel.webp"
+  alt="The side panel on Audio and subtitles, with the audio and subtitle lists and the Subtitle look and Subtitle timing rows"
   caption="The side panel on the Audio and subtitles tab."
 />
-
-{/* screenshot: tv – the side panel open on the Audio and subtitles tab, with the audio and subtitle lists side by side and the Subtitle look and Subtitle timing rows under them */}
 
 See [Subtitles](/watching/subtitles) and
 [Subtitle timing](/watching/subtitle-timing) for what those rows do.
@@ -99,7 +100,12 @@ Press <Key name="up" />, or select **Episodes**, to open the drawer. It lists th
 show's episodes, with the one playing marked **Playing now**. Pick another
 episode to see its servers. The video keeps playing until you pick one.
 
-{/* screenshot: tv – the episodes drawer open over the video, the playing episode marked "Playing now", a watched one and one with minutes left */}
+<DeviceFrame
+  device="tv"
+  src="/screens/watching/episodes-drawer.webp"
+  alt="The episodes drawer open over the video, with a watched episode, one with 8 min left, and the one marked Playing now"
+  caption="The episodes drawer."
+/>
 
 ---
 
