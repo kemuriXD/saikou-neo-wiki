@@ -1,0 +1,107 @@
+---
+title: Player controls
+description: Play, pause, skip around and change what's playing with the TV remote.
+---
+
+The player works with the arrows, <Key name="ok" /> and <Key name="back" /> on
+your remote. Play and seek buttons on the remote work too.
+
+<Remote keys="dpad ok back play-pause" />
+
+## While the controls are hidden
+
+| Press                                       | What happens                                                              |
+| ------------------------------------------- | ------------------------------------------------------------------------- |
+| <Key name="ok" /> or <Key name="down" />    | Shows the controls. The video keeps playing.                              |
+| <Key name="left" /> or <Key name="right" /> | Goes back or forward 10 seconds. Quick presses add up, such as **+30 s**. |
+| <Key name="up" />                           | Opens the episodes drawer.                                                |
+| <Key name="play-pause" />                   | Pauses or plays.                                                          |
+| Menu                                        | Opens the side panel.                                                     |
+| <Key name="back" />                         | Leaves the player.                                                        |
+
+## The controls
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The player controls over a playing video"
+  caption="The bar, with the buttons under it."
+/>
+
+{/* screenshot: tv – the player with its controls up over a playing episode: the bar with the time and "Ends" clock, and the Pause, Episodes, Audio and subtitles, quality and speed buttons, with the Next card on the right */}
+
+The top left shows the show and episode. The top right shows the clock and
+what's playing: the source, the server, the video size and Sub, Dub or Hard
+Sub.
+
+The bar shows how far you are, how long the episode runs and when it will end,
+such as **Ends 21:40**. When the source marks the parts of an episode, the bar
+names them: **Recap**, **Opening**, **Ending** and **Preview**.
+
+Under the bar are the buttons:
+
+- **Play** or **Pause**.
+- **Episodes** opens the episodes drawer.
+- **Audio and subtitles** opens the side panel.
+- The video size, such as **1080p**, opens the side panel on **Quality**.
+- The speed, such as **1×**, opens the side panel on **Speed**.
+- **Next**, on the right, plays the next episode. It only shows when there is
+  one.
+
+Press <Key name="down" /> on the bar to reach the buttons, and <Key name="up" />
+to go back to the bar. <Key name="back" /> hides the controls. While the video
+plays, they also hide on their own 5 seconds after your last press. They stay
+up while it's paused.
+
+## Jump to a spot
+
+On the bar, press <Key name="left" /> or <Key name="right" /> to pick a spot
+10 seconds at a time. Hold the key to move faster. The longer you hold, the
+faster it goes.
+
+While you pick, the time you'd jump to shows over the bar. Then:
+
+- <Key name="ok" /> jumps there.
+- <Key name="back" /> stays where you were.
+
+{/* screenshot: tv – the player while scrubbing: the jump time over the bar, such as "12:30 · +5:00", and the hints "OK jump here", "Back stay at", "Hold scrub faster" */}
+
+## The side panel
+
+The side panel opens over the video, which keeps playing. It has four tabs:
+
+- **Audio and subtitles**: the audio tracks, the subtitle tracks, **Subtitle
+  look** and **Subtitle timing**.
+- **Quality**: the video sizes the server offers.
+- **Server**: the servers found for this episode, each with its source and
+  Sub, Dub or Hard Sub. Pick one to switch without leaving the player. The
+  video carries on from the same spot.
+- **Speed**: from 0.5× to 2×.
+
+A choice takes effect as soon as you pick it, and the panel stays open. Use <Key name="left" /> and <Key name="right" /> to move between tabs, and <Key name="back" /> to close the panel.
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The side panel open on Audio and subtitles"
+  caption="The side panel on the Audio and subtitles tab."
+/>
+
+{/* screenshot: tv – the side panel open on the Audio and subtitles tab, with the audio and subtitle lists side by side and the Subtitle look and Subtitle timing rows under them */}
+
+See [Subtitles](/watching/subtitles) and
+[Subtitle timing](/watching/subtitle-timing) for what those rows do.
+
+## The episodes drawer
+
+Press <Key name="up" />, or select **Episodes**, to open the drawer. It lists the
+show's episodes, with the one playing marked **Playing now**. Pick another
+episode to see its servers. The video keeps playing until you pick one.
+
+{/* screenshot: tv – the episodes drawer open over the video, the playing episode marked "Playing now", a watched one and one with minutes left */}
+
+---
+
+The video in the pictures on this page is _Sintel_, © Blender Foundation,
+[durian.blender.org](https://durian.blender.org), shared under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).

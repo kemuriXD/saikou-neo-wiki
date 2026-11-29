@@ -1,0 +1,93 @@
+---
+title: Up next and Still watching?
+description: How the next episode starts on its own, and when the TV checks you're still there.
+---
+
+## Up next
+
+Near the end of an episode, the video shrinks to the left and keeps playing.
+**Up next** shows the next episode beside it, with a 10 second countdown on
+**Play**.
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="Up next beside the shrunk video, with Play counting down and Watch credits"
+  caption="Up next, counting down on Play."
+/>
+
+{/* screenshot: tv – Up next beside the shrunk video near the end of an episode: the next episode's still, title and synopsis, Play with the countdown ring, Watch credits, and "Ending · E4 plays on here" under the video */}
+
+- **Play**, or the countdown reaching 0, starts the next episode.
+- **Watch credits**, or <Key name="back" />, puts the video back full screen.
+  Up next shows again at the end, with a fresh countdown.
+
+Up next shows when the ending starts, if the source marks it. If not, it shows
+30 seconds before the end.
+
+You can also skip ahead any time with the **Next** card in the player
+controls.
+
+### Which episode is next
+
+The next episode is the one after this one, as long as it's out. There's no
+Up next after the last episode, the newest one out or a film.
+
+### Which server plays it
+
+The next episode plays from the same source, on a server with the same name
+and the same kind: Sub, Dub or Hard Sub. If you picked a separate audio track,
+it must be there too.
+
+The player never moves to another server on its own. If that server isn't
+there for the next episode, or doesn't answer, the servers page opens so you
+can pick.
+
+## Still watching?
+
+If episodes keep playing with nobody pressing anything, Up next stops counting
+down. It asks **Still watching?** instead, and says how many episodes played in
+a row.
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="Up next asking Still watching?, with Play and Stop"
+  caption="Up next asks before the next episode."
+/>
+
+{/* screenshot: tv – Up next asking "Still watching?" with "2 episodes have played in a row. E5 waits until you press Play.", Play focused with no countdown, and Stop */}
+
+- **Play** starts the next episode.
+- **Stop** leaves the player.
+- If nobody answers, the video plays to its end and stays there. Nothing else
+  starts.
+
+Any button you press in the app starts the count again.
+
+### Change when it asks
+
+Open <SettingPath path="Settings › Playback › Still watching?" /> and pick:
+
+| Choice               | About                                                 |
+| -------------------- | ----------------------------------------------------- |
+| **After 2 episodes** | About 50 minutes of a TV series. This is the default. |
+| **After 3 episodes** | About an hour of a TV series.                         |
+| **After 5 episodes** | About two hours.                                      |
+| **Never**            | Plays on to the last episode.                         |
+
+With **After 2 episodes**, start an episode and let the countdown play the
+next one. That one's Up next asks.
+
+The count isn't saved. Restarting the app starts it again.
+
+## AniList
+
+When you finish an episode, the TV can move your AniList progress. If the setting <SettingPath path="Settings › Account › Update AniList" /> is **Ask for each show**, Up next
+first asks **Update AniList as you watch?**, and the countdown waits for your answer.
+
+---
+
+The video in the pictures on this page is _Sintel_, © Blender Foundation,
+[durian.blender.org](https://durian.blender.org), shared under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
