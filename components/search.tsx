@@ -11,10 +11,11 @@ import {
   SearchDialogOverlay,
   type SharedProps,
 } from 'fumadocs-ui/components/dialog/search';
+import { withBase } from '@/lib/base-path.mjs';
 
-// The search client doesn't add Next's basePath, so the index URL is spelled out.
+// The search client doesn't add Next's basePath.
 export default function StaticSearchDialog(props: SharedProps) {
-  const search = useStaticSearch({ from: '/wiki/api/search' });
+  const search = useStaticSearch({ from: withBase('/api/search') });
 
   return (
     <SearchDialog {...search} {...props}>

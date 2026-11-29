@@ -2,6 +2,7 @@
 import { buttonVariants } from 'fumadocs-ui/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from 'fumadocs-ui/components/ui/popover';
 import { MarkdownCopyButton } from 'fumadocs-ui/layouts/spacious/page';
+import { withBase } from '@/lib/base-path.mjs';
 
 const itemClass =
   'inline-flex items-center gap-2 rounded-lg p-2 text-sm transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground [&_svg]:size-4';
@@ -26,7 +27,7 @@ const icons = {
 function Items({ markdownUrl }: { markdownUrl: string }) {
   const prompt = `Read ${window.location.href}, I want to ask questions about it.`;
   const items = [
-    { title: 'View as Markdown', href: `/wiki${markdownUrl}`, icon: icons.markdown },
+    { title: 'View as Markdown', href: withBase(markdownUrl), icon: icons.markdown },
     {
       title: 'Open in ChatGPT',
       href: `https://chatgpt.com/?${new URLSearchParams({ prompt, hints: 'search' })}`,

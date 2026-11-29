@@ -2,6 +2,7 @@
 import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport, type InferUITool, type Tool, type UIMessage } from 'ai';
 import { type AIChatClientData, AIChatPanel, AIChatProvider, AIChatSearch } from './chat';
+import { withBase } from '@/lib/base-path.mjs';
 
 export type SearchTool = Tool<
   { query: string; limit: number },
@@ -33,8 +34,8 @@ export default function AIChat({
     id: 'search',
     throttle: 40,
     transport: new DefaultChatTransport({
-      // The chat client doesn't add Next's basePath, so it is spelled out.
-      api: '/wiki/api/chat',
+      // The chat client doesn't add Next's basePath.
+      api: withBase('/api/chat'),
     }),
   });
 

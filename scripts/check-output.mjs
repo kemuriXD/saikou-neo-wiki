@@ -6,9 +6,9 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { argv, exit } from 'node:process';
+import { basePath as BASE } from '../lib/base-path.mjs';
 import { fontFiles } from './copy-fonts.mjs';
 
-const BASE = '/wiki';
 const REQUIRED = [
   ['home page', 'wiki/index.html'],
   ['404 page', 'wiki/404.html'],
@@ -21,6 +21,8 @@ const REQUIRED = [
   // Copied by prebuild. Without them every page would request missing fonts.
   ...fontFiles('node_modules').map((font) => ['font file', `wiki/fonts/${font.name}`]),
 ];
+// Only quoted href and src values are checked, not srcset or CSS url(). Next's
+// output doesn't put root links there today. Widen this if that changes.
 const ATTR = /\s(?:href|src)\s*=\s*["']([^"']*)["']/g;
 
 function htmlFiles(dir) {
@@ -31,7 +33,7 @@ function htmlFiles(dir) {
 
 function outsideBase(url) {
   if (!url.startsWith('/') || url.startsWith('//')) return false;
-  return !(url === BASE || /^\/wiki[/?#]/.test(url));
+  return !(url === BASE || [`${BASE}/`, `${BASE}?`, `${BASE}#`].some((p) => url.startsWith(p)));
 }
 
 export function checkOutput(dir) {

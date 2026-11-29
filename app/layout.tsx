@@ -8,17 +8,18 @@ import { Provider } from '@/components/provider';
 import { geistFontUrl } from '@/lib/fonts.generated';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
+import { withBase } from '@/lib/base-path.mjs';
 
 export const metadata: Metadata = {
   title: { default: 'Saikou Neo help', template: '%s · Saikou Neo help' },
   description: 'Help and guides for Saikou Neo.',
-  // Metadata URLs don't get Next's basePath, so /wiki is spelled out.
+  // Metadata URLs don't get Next's basePath.
   icons: {
     icon: [
-      { url: '/wiki/brand/favicon.svg', type: 'image/svg+xml' },
-      { url: '/wiki/brand/icon-192.png', type: 'image/png', sizes: '192x192' },
+      { url: withBase('/brand/favicon.svg'), type: 'image/svg+xml' },
+      { url: withBase('/brand/icon-192.png'), type: 'image/png', sizes: '192x192' },
     ],
-    apple: '/wiki/brand/apple-touch-icon.png',
+    apple: withBase('/brand/apple-touch-icon.png'),
   },
 };
 

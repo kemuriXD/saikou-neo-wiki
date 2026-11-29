@@ -16,7 +16,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write . --ignore-path .gitignore --ignore-path .git/info/exclude --ignore-path .prettierignore",
     "format:check": "prettier --check . --ignore-path .gitignore --ignore-path .git/info/exclude --ignore-path .prettierignore",
-    "test": "node --test \"scripts/*.test.mjs\" \"worker/*.test.ts\"",
+    "test": "node --test \"scripts/*.test.mjs\" \"lib/**/*.test.ts\" \"worker/*.test.ts\"",
     "deploy": "wrangler deploy",
     "preview": "npm run build && wrangler dev"
   },
