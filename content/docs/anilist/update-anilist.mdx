@@ -1,0 +1,62 @@
+---
+title: Update AniList
+description: Choose whether finishing an episode on the TV moves your AniList progress.
+---
+
+Update AniList decides what happens on AniList when you finish an episode on
+this TV. The TV always saves your own place, whatever you pick.
+
+Find it in <SettingPath path="Settings › Account › Update AniList" />, under
+Watching on this TV. It only shows when the TV is signed in.
+
+{/* screenshot: tv – Settings › Account with Watching on this TV showing Update AniList set to Always and Private mode off */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="Settings › Account, with Update AniList under Watching on this TV"
+/>
+
+## The three choices
+
+| Choice            | What it does                        |
+| ----------------- | ----------------------------------- |
+| Always            | Your progress moves on its own.     |
+| Ask for each show | Asks once per show, then remembers. |
+| Off               | AniList stays as it is.             |
+
+Always is the default.
+
+## Ask for each show
+
+The first time you finish an episode of a show, the TV holds the update and
+asks "Update AniList as you watch?". The question shows over Up next, or when
+you leave the player if there's no Up next.
+
+{/* screenshot: tv – the player's Up next with the "Update AniList as you watch?" question and its two buttons */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The Update AniList as you watch? question over Up next"
+/>
+
+- **Update AniList** sends the episode and moves this show from now on.
+- **Not for this show** sends nothing, and this show never moves from this TV.
+- <Key name="back" /> is no answer. Nothing is sent, and it asks again next time.
+
+The TV keeps your answers for each AniList account. If you switch to Always or
+Off and later back to Ask for each show, your old answers still apply. There's
+no list of answers yet. To move a show you said no to, switch to Always.
+
+## What Off doesn't stop
+
+Off only covers episodes you watch in the player. These still change AniList,
+because you press them on purpose:
+
+- Changing a show's status with the list button on Home or Details.
+- Mark watched up to here and Mark unwatched on Details.
+- Your choice in [AniList and this TV disagree](/anilist/where-to-pick-up).
+
+Updates already waiting from before you picked Off are still sent. To stop
+every AniList change, use [Private mode](/anilist/private-mode).

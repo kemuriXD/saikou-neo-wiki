@@ -1,0 +1,47 @@
+---
+title: Continue watching
+description: How the Continue watching row mixes your AniList list with this TV.
+---
+
+The Continue watching row on Home lists the shows you've started. When the TV is
+signed in, it also takes shows from your AniList list, so a show you started
+somewhere else shows up too.
+
+{/* screenshot: tv – Home with the Continue watching row, one card from this TV with a still and one from the AniList list */}
+
+<DeviceFrame device="tv" src="/screens/sample-tv.svg" alt="The Continue watching row on Home" />
+
+## Which shows
+
+- Shows this TV has started that have an episode left.
+- Shows on your AniList list as Watching or Rewatching.
+
+Planning, Paused, Dropped and Completed shows don't show. Entries you've made
+private on AniList never show.
+
+## Where each show picks up
+
+A show from this TV picks up where you stopped, such as "E7 · 12 min left".
+
+A show from AniList starts the episode after your AniList progress, from the
+beginning.
+
+A show in both places shows once. Whichever changed last wins. If both are at
+the same episode, the TV's place is used, as it knows how far in you were.
+
+Newest shows come first. Once every aired episode is watched, the show leaves
+the row until the next one airs.
+
+## When the row updates
+
+The row reads your list when Home opens, and again when someone signs in or
+out. Every AniList change the TV makes shows straight away.
+
+If AniList can't be reached, the row shows this TV's shows only, with no
+error. Shows that are only on your list come back the next time Home opens.
+
+Signed out, the row shows this TV's shows only.
+
+When you press Resume on a show where AniList and this TV are at different
+places, the TV may ask which to use. See
+[AniList and this TV disagree](/anilist/where-to-pick-up).
