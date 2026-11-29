@@ -1,0 +1,137 @@
+---
+title: Install on your TV
+description: Put the Saikou Neo APK on an Android TV or a Fire TV.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+
+Saikou Neo isn't in the Google Play Store or the Amazon Appstore. You install
+its APK file yourself. The same APK goes on the TV and the phone.
+
+## Before you start
+
+- There's no public release yet. A public download link is coming with the
+  first release <Planned />.
+- Until then, test builds are on the app's [build
+  page](https://github.com/kemuriXD/saikou-neo/actions/workflows/android.yml?query=branch%3Amain+is%3Asuccess).
+  Open the newest run and download `saikou-neo-alpha-debug`. You need to be
+  signed in to GitHub, and each build expires after 7 days.
+- The download is a ZIP file. Unzip it on your computer to get the APK.
+
+## Install the APK
+
+<Tabs items={['Android TV', 'Fire TV']}>
+<Tab value="Android TV">
+
+<Steps>
+<Step>
+
+### Copy the APK to a USB drive
+
+Put the APK on a USB drive and plug it into the TV.
+
+</Step>
+<Step>
+
+### Open it with a file manager
+
+Open the USB drive in a file manager app on the TV and select the APK.
+
+</Step>
+<Step>
+
+### Allow the install
+
+Android asks whether the file manager may install unknown apps. Allow it, then
+choose Install.
+
+{/* screenshot: tv – Android TV's install prompt for the Saikou Neo APK, Install focused */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="Android TV asking to install Saikou Neo"
+  caption="Android asks before it installs the APK."
+/>
+
+</Step>
+<Step>
+
+### Open Saikou Neo
+
+Saikou Neo shows up with your other apps. Open it from there.
+
+</Step>
+</Steps>
+
+If your TV has no USB port, use the Fire TV steps instead. ADB works the same
+way on Android TV.
+
+</Tab>
+<Tab value="Fire TV">
+
+A Fire TV can't open a USB drive, so you install from a computer over your
+network with ADB, Android's install tool.
+
+<Steps>
+<Step>
+
+### Turn on developer options
+
+On the Fire TV, open Settings › My Fire TV › About. Select your Fire TV's name
+seven times, until it says you're a developer.
+
+</Step>
+<Step>
+
+### Turn on ADB debugging
+
+Go back to My Fire TV, open Developer options and turn on ADB debugging.
+
+</Step>
+<Step>
+
+### Find the Fire TV's IP address
+
+Open Settings › My Fire TV › About › Network and note the IP address.
+
+</Step>
+<Step>
+
+### Install from your computer
+
+Install ADB on your computer. It comes in Android's platform tools. Then run
+these two commands, with your Fire TV's IP address and the APK's file name:
+
+```bash
+adb connect 192.168.1.20
+adb install saikou-neo.apk
+```
+
+The first time, the Fire TV asks whether to allow USB debugging. Choose Allow.
+
+{/* screenshot: firetv – the Fire TV's "Allow USB debugging?" prompt, Allow focused */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The Fire TV asking to allow debugging from a computer"
+  caption="Allow the computer the first time it connects."
+/>
+
+</Step>
+<Step>
+
+### Open Saikou Neo
+
+On the Fire TV, open Your Apps & Channels. Saikou Neo is at the end of the
+list. See [Fire TV tips](/get-started/fire-tv-tips) to move it to the front.
+
+</Step>
+</Steps>
+
+You can turn ADB debugging off again once the app is in.
+
+</Tab>
+</Tabs>
