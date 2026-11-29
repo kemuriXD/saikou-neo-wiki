@@ -1,10 +1,11 @@
 import { createMDX } from 'fumadocs-mdx/next';
 import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
+import { basePath } from './lib/base-path.mjs';
 
 /** @type {import('next').NextConfig} */
 const config = {
   output: 'export',
-  basePath: '/wiki',
+  basePath,
   images: { unoptimized: true },
   trailingSlash: false,
   reactStrictMode: true,

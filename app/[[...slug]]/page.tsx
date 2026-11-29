@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { source } from '@/lib/source';
 import { getMDXComponents } from '@/mdx-components';
+import { withBase } from '@/lib/base-path.mjs';
 
 export default async function Page(props: PageProps<'/[[...slug]]'>) {
   const params = await props.params;
@@ -38,7 +39,7 @@ export async function generateMetadata(props: PageProps<'/[[...slug]]'>): Promis
   return {
     title: page.data.title,
     description: page.data.description,
-    // Metadata URLs don't get Next's basePath, so /wiki is spelled out.
-    alternates: { types: { 'text/markdown': `/wiki${markdownUrl(page.url)}` } },
+    // Metadata URLs don't get Next's basePath.
+    alternates: { types: { 'text/markdown': withBase(markdownUrl(page.url)) } },
   };
 }

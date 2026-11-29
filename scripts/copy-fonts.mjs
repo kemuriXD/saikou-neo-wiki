@@ -4,8 +4,9 @@
 // serves an old file, and no version is written into committed source.
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { withBase } from '../lib/base-path.mjs';
 
-const BASE = '/wiki/fonts';
+const BASE = withBase('/fonts');
 
 export const FONTS = [
   // One variable file covers every weight the text and headings use.

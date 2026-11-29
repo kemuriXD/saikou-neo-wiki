@@ -1,0 +1,77 @@
+---
+title: Page components
+description: A sample of the components help pages can use.
+---
+
+This page shows each component so writers can see how they look. It isn't in
+the menu.
+
+## SettingPath
+
+Turn on <SettingPath path="Settings › Account › Update AniList" /> to keep your
+list in step.
+
+```mdx
+<SettingPath path="Settings › Account › Update AniList" />
+```
+
+## Remote and Key
+
+`Key` shows one remote button inside a sentence. Press <Key name="ok" /> to play, or <Key name="back" /> to go back.
+To open the first row, press <Key name="down" /> <Key name="down" /> <Key name="ok" />.
+
+```mdx
+<Key name="ok" />
+```
+
+Keys: `up`, `down`, `left`, `right`, `ok`, `hold-ok`, `back` and `play-pause`.
+
+`Remote` is a legend of the buttons a TV page uses. With no `keys` it shows
+every row:
+
+<Remote />
+
+Pick rows with `keys`, from `dpad`, `ok`, `hold-ok`, `back` and `play-pause`:
+
+<Remote keys="dpad ok back" />
+
+```mdx
+<Remote />
+<Remote keys="dpad ok back" />
+```
+
+## Planned
+
+Downloads <Planned /> are on the list.
+
+Hover, focus or tap the badge to see its note.
+
+Sync with a second list service <Planned>Planned. Not built yet.</Planned>
+
+```mdx
+<Planned />
+<Planned>Your own note.</Planned>
+```
+
+## DeviceFrame
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="A sample TV Home screen"
+  caption="A TV screenshot."
+/>
+
+<DeviceFrame
+  device="phone"
+  src="/screens/sample-phone.svg"
+  alt="A sample phone screen"
+  caption="A phone screenshot."
+/>
+
+```mdx
+<DeviceFrame device="tv" src="/screens/home.png" alt="The Home screen" />
+<DeviceFrame device="phone" src="/screens/pair.png" alt="The pairing screen" />
+```
+
+Put screenshots in `public/screens/`. The base path is added for you.

@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- a fixed-size SVG needs no image optimisation. */
+import { withBase } from '@/lib/base-path.mjs';
 
 type LogoProps = { className?: string };
 
@@ -6,7 +7,13 @@ type LogoProps = { className?: string };
 export function Logo({ className }: LogoProps) {
   return (
     <span className={`inline-flex items-center gap-2 ${className ?? ''}`}>
-      <img src="/wiki/brand/logo.svg" alt="" width={27} height={27} className="size-[27px]" />
+      <img
+        src={withBase('/brand/logo.svg')}
+        alt=""
+        width={27}
+        height={27}
+        className="size-[27px]"
+      />
       <span className="text-lg font-semibold tracking-tight">
         Saikou <span className="text-fd-primary">Neo</span>
       </span>
