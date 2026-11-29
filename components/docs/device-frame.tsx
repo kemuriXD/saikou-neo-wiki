@@ -32,13 +32,13 @@ export function DeviceFrame({ device = 'tv', src, alt, caption, className }: Dev
           bezel,
           tv
             ? 'w-full max-w-[640px] rounded-[14px] p-2.5'
-            : 'w-[252px] max-w-full rounded-[36px] p-2',
+            : 'w-[252px] max-w-full rounded-[30px] p-2',
         )}
       >
         <div
           className={cn(
             'relative overflow-hidden bg-[#0b0b10]',
-            tv ? 'aspect-video rounded-[4px]' : 'aspect-[236/511] rounded-[28px]',
+            tv ? 'aspect-video rounded-[4px]' : 'aspect-[236/511] rounded-[22px]',
           )}
         >
           <ImageZoom
@@ -49,10 +49,11 @@ export function DeviceFrame({ device = 'tv', src, alt, caption, className }: Dev
             loading="lazy"
             className="block size-full object-cover"
           />
+          {/* An Android phone's punch-hole camera, since the phone shots are all from Android. */}
           {!tv && (
             <span
               aria-hidden
-              className="pointer-events-none absolute top-2.5 left-1/2 h-[18px] w-16 -translate-x-1/2 rounded-full bg-black"
+              className="pointer-events-none absolute top-2 left-1/2 size-3 -translate-x-1/2 rounded-full bg-black"
             />
           )}
         </div>
