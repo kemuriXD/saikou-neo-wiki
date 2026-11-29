@@ -1,0 +1,140 @@
+---
+title: Report a bug
+description: Send a bug report from the TV or phone, and what its report code is for.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+
+A bug report tells us what went wrong so it can be fixed. You can send one from
+the TV or the phone. Before anything is sent, the app shows you what the report
+holds.
+
+## From the TV
+
+<Steps>
+<Step>
+Open <SettingPath path="Settings › Report a bug" />.
+</Step>
+<Step>
+Pick what went wrong:
+
+- **Won't play or keeps stopping**: loading, buffering or a server error
+- **Wrong show or episode**: plays or shows something else
+- **AniList didn't update**: progress or list status is off
+- **A source isn't working**: won't install, check or update
+- **Something looks wrong**: text, pictures or layout
+- **Something else**: anything that isn't above
+
+</Step>
+<Step>
+Check **What's included**: a screenshot, the app version and device, your
+AniList name, device details and the recent app log. Nothing leaves the TV
+until you send.
+</Step>
+<Step>
+Choose **Send report**. The TV shows your [report code](#report-codes).
+</Step>
+</Steps>
+
+{/* screenshot: tv – Settings › Report a bug with "Won't play or keeps stopping" picked and What's included showing on the right */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The Report a bug screen on the TV, with a problem picked and what's included"
+/>
+
+### From an error screen
+
+Many error screens on the TV have a **Report this** button. It opens the same
+report, filled in from the error, with a screenshot of the error screen. Change
+the problem if it's wrong, then send.
+
+## Add what happened on your phone
+
+Typing on a remote is slow, so the TV report has no text box. After you send,
+choose **Add details on my phone**. The report goes to your paired phone, where
+you can add what happened and screenshots.
+
+1. On the phone, open Saikou Neo. Home shows the report under **Waiting for
+   you**.
+2. Choose **Finish report**.
+3. Add what happened and up to 3 screenshots, then choose **Send details**.
+   Only what you added is sent, and it joins the same report.
+
+If no phone is paired, the TV offers **Pair a phone** instead. The report waits
+on the TV for up to 7 days for your phone to pick it up.
+
+{/* screenshot: phone – Home with a "Waiting for you" report card from a TV, showing Finish report and Dismiss */}
+
+<DeviceFrame
+  device="phone"
+  src="/screens/sample-phone.svg"
+  alt="The phone's Home screen with a report from the TV waiting to be finished"
+/>
+
+## From the phone
+
+<Steps>
+  <Step>On Home, open **Account**, then choose **Report a bug**.</Step>
+  <Step>Pick what went wrong. The choices are the same as on the TV.</Step>
+  <Step>
+    Under **What happened?**, say what you did and what you saw. It's optional, but it helps.
+  </Step>
+  <Step>
+    Add up to 3 screenshots: **This screen**, or ones **From gallery**. Videos can go on GitHub
+    after you send.
+  </Step>
+  <Step>
+    Check **What's included**, then choose **Send report**. The app log covers the last few minutes,
+    with tokens and links removed.
+  </Step>
+</Steps>
+
+{/* screenshot: phone – Account › Report a bug with a problem picked, a short description typed and one screenshot added */}
+
+<DeviceFrame
+  device="phone"
+  src="/screens/sample-phone.svg"
+  alt="The Report a bug screen on the phone, with a description and a screenshot"
+/>
+
+### Open it on GitHub
+
+After you send from the phone, you can choose **Open on GitHub** to talk about
+the bug in public. The issue fills in what you wrote, the app version, the
+device and the report code. It never includes the logs. GitHub issues are
+public, so don't add anything private.
+
+## Report codes
+
+Every report gets a code, such as `SN-4KX7M`. It's `SN-` and five letters or
+numbers. The codes skip 0, 1, I, L, O and U, so they're easy to read out.
+
+Quote the code if you contact us about a report, or to have it
+[deleted](/help/delete-your-reports). The code tells us which report is yours.
+It doesn't say anything about you.
+
+### Past reports
+
+On the TV, <SettingPath path="Settings › Report a bug › Past reports" /> lists
+the reports sent from that TV, newest first, with their codes. A crash report
+shows as **Closed unexpectedly**.
+
+## Limits
+
+- Up to 10 reports a day. After that, the app says "You've sent 10 reports
+  today. Try again tomorrow."
+- One report a minute. Send another too soon and it says "Wait a minute before
+  sending another."
+
+If a report doesn't send, check the connection and choose **Try again**. On the
+TV, what you picked is kept.
+
+<Callout title="No Report a bug option?">
+  Builds made without the project's report settings, such as your own builds, can't send reports, so
+  they hide it. Install a build from the releases page.
+</Callout>
+
+For what a report holds and who handles it, see the
+[privacy policy](https://github.com/kemuriXD/saikou-neo/blob/main/PRIVACY.md).

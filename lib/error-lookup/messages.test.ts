@@ -44,14 +44,28 @@ function readStrings(file: string): Map<string, string> {
   return strings;
 }
 
+test('no string is named by two messages', () => {
+  const seen = new Set<string>();
+  for (const entry of appMessages) {
+    for (const [app, id] of Object.entries(entry.ids)) {
+      const key = `${app} ${id}`;
+      assert.ok(!seen.has(key), `named twice: ${key}`);
+      seen.add(key);
+    }
+  }
+});
+
 // Both sides with their filled-in parts blanked: %1$s in the app, {show} here.
+// The TV and phone apps sometimes use a straight apostrophe where the other
+// uses a curly one, so one entry can cover both, apostrophes aside.
 function shape(text: string): string {
-  return text.replace(/%\d+\$[a-z]/g, '{}');
+  return text.replace(/%\d+\$[a-z]/g, '{}').replace(/’/g, "'");
 }
 function ourShape(message: string): string {
   return messageParts(message)
     .map((part) => (part.fill ? '{}' : part.text))
-    .join('');
+    .join('')
+    .replace(/’/g, "'");
 }
 
 const appDir = process.env.SAIKOU_NEO_APP_DIR;

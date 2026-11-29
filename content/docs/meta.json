@@ -1,4 +1,14 @@
 {
   "title": "Saikou Neo help",
-  "pages": ["index", "get-started", "tv", "watching", "anilist", "sources", "phone", "settings"]
+  "pages": [
+    "index",
+    "get-started",
+    "tv",
+    "watching",
+    "anilist",
+    "sources",
+    "phone",
+    "settings",
+    "help"
+  ]
 }
