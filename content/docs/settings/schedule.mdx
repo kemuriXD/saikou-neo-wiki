@@ -1,0 +1,37 @@
+---
+title: Schedule
+description: Settings for which shows the weekly Schedule lists.
+---
+
+What shows up in the Schedule each week. Changes apply to the week already
+loaded, so the Schedule updates straight away.
+
+| Setting                                                     | Options                                           | Default     | What it does                                                                |
+| ----------------------------------------------------------- | ------------------------------------------------- | ----------- | --------------------------------------------------------------------------- |
+| <SettingPath path="Settings › Schedule › Releases" />       | Raw episodes, Dubs (tick any)                     | Both ticked | Sub episodes always show. Tick raw episodes, dubs or both to list them too. |
+| <SettingPath path="Settings › Schedule › Formats" />        | TV, TV short, ONA, Movie, OVA, Special (tick any) | All ticked  | The kinds of anime the Schedule lists.                                      |
+| <SettingPath path="Settings › Schedule › Donghua" />        | On, Off                                           | Off         | Lists anime made in China.                                                  |
+| <SettingPath path="Settings › Schedule › Short episodes" /> | On, Off                                           | On          | Lists episodes under 15 minutes.                                            |
+
+## How they affect each other
+
+Raw episodes are Japanese audio, out before subtitles. Dubs are English audio.
+With neither ticked, the Releases row says **Sub only**.
+
+Keep at least one format ticked. The last one can't be unticked. A show with
+no format listed always shows.
+
+Most donghua are raw only, so turning Donghua on also ticks Raw episodes, and
+unticking Raw episodes turns Donghua off.
+
+Ticking TV short in Formats turns Short episodes on. Turning Short episodes
+off unticks TV short, unless it's the only format ticked.
+
+{/* screenshot: tv – Settings › Schedule with the Formats panel open and every format ticked */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The Schedule settings with the Formats panel open and every format ticked"
+  caption="The Formats panel."
+/>

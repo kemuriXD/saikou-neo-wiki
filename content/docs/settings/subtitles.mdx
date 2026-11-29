@@ -1,0 +1,90 @@
+---
+title: Subtitles
+description: Settings for how subtitles look, their size and where they sit.
+---
+
+Set up how subtitles look before you press play. To see these settings, open <SettingPath path="Settings › Subtitles › Look, size and position" />. The row
+shows the look in use and its size, such as **Classic · 100%**.
+
+On this page, press <Key name="left" /> or <Key name="right" /> to step
+through a setting's options. Press <Key name="ok" /> to switch On or Off, or to
+open a row with more inside.
+
+{/* screenshot: tv – Settings › Subtitles page with the Look and size group and the live preview */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The subtitle settings page, with the look, size and a preview of a subtitle line"
+  caption="The subtitle settings page."
+/>
+
+## Look and size
+
+| Setting                                                                     | Options                                                                                   | Default | What it does                                                                                          |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
+| <SettingPath path="Settings › Subtitles › Look" />                          | Classic, Soft shadow, Boxed, Yellow, High contrast, Match TV, and up to three of your own | Classic | How subtitle text is drawn. The player shows the same looks, so you can switch while you watch.       |
+| <SettingPath path="Settings › Subtitles › Size" />                          | 60%, 75%, 90%, 100%, 115%, 130%, 150%, 175%, 200%                                         | 100%    | How big lines are. The preview shows them at their real size.                                         |
+| <SettingPath path="Settings › Subtitles › Start from the TV’s text size" /> | On, Off                                                                                   | Off     | Your size starts from the text size in the TV's own caption settings, while the TV's captions are on. |
+
+**Match TV** uses the TV's own caption style when the TV shares one.
+
+## Position
+
+| Setting                                                        | Options                  | Default | What it does                   |
+| -------------------------------------------------------------- | ------------------------ | ------- | ------------------------------ |
+| <SettingPath path="Settings › Subtitles › Position" />         | Bottom, Raised, Top      | Bottom  | Where lines sit on the screen. |
+| <SettingPath path="Settings › Subtitles › Fine-tune height" /> | −5% to +20%, in 1% steps | +0%     | Moves lines up or down.        |
+
+## Styled subtitles
+
+Some subtitles carry their own colours, edges and places, often for signs.
+
+| Setting                                                           | Options                      | Default         | What it does                                                               |
+| ----------------------------------------------------------------- | ---------------------------- | --------------- | -------------------------------------------------------------------------- |
+| <SettingPath path="Settings › Subtitles › Styled subtitles" />    | Keep their look, Use my look | Keep their look | Keep the styling that comes with the subtitles, or draw them in your look. |
+| <SettingPath path="Settings › Subtitles › Use my size on them" /> | On, Off                      | On              | Your size applies to styled subtitles too, even when they keep their look. |
+
+## More
+
+| Setting                                                                   | Options                    | Default    | What it does                                                                                                                  |
+| ------------------------------------------------------------------------- | -------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| <SettingPath path="Settings › Subtitles › Changes made while watching" /> | Every show, This show only | Every show | Every show: a look or size you pick in the player becomes your setting here. This show only: the change stays with that show. |
+| <SettingPath path="Settings › Subtitles › Shows with their own look" />   | A list of shows            | None       | Shows where a change in the player stayed with that show. Select one and press OK to clear it.                                |
+| <SettingPath path="Settings › Subtitles › HDR brightness" />              | 60%, 80%, 100%             | 80%        | How bright white text is on HDR video, so it doesn't glare. Other video stays as it is.                                       |
+
+Choose <SettingPath path="Settings › Subtitles › Reset subtitle settings" /> to put every subtitle setting back to its default. It also deletes your own looks, and asks first.
+
+## Your own looks
+
+Open <SettingPath path="Settings › Subtitles › Look" /> to see every look.
+Choose **New look** to copy the look in use into one of your own, named
+**My look 1**, **My look 2** or **My look 3**. You can keep three.
+
+Press <Key name="ok" /> on a look to use it. Press <Key name="ok" /> again on
+the look in use to change it. You can change the built-in looks too, and reset
+them with **Reset this look**. Your own looks can be deleted with **Delete this
+look**. Shows that used a deleted look go back to Classic.
+
+These are the parts of a look. The defaults are Classic's.
+
+| Part                   | Options                                                     | Default (Classic)     | What it does                                                                         |
+| ---------------------- | ----------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------ |
+| Colour                 | White, Light grey, Yellow, Cyan, Green, Pink, Red, Black    | White                 | The colour of the text.                                                              |
+| Opacity                | 100%, 75%, 50%, 25%                                         | 100%                  | How much of the video shows through the text.                                        |
+| Font                   | Atkinson Hyperlegible, Sans serif, Serif, Monospace, Casual | Atkinson Hyperlegible | The typeface. Atkinson Hyperlegible is made to be easy to read from across the room. |
+| Bold                   | On, Off                                                     | On                    | Heavier letters, easier to read from the sofa.                                       |
+| Edge                   | None, Outline, Shadow, Raised, Sunken                       | Outline               | What sets each letter apart from the video.                                          |
+| Thickness              | Thin, Medium, Thick                                         | Medium                | How wide the outline or shadow is. Greyed out with no edge.                          |
+| Edge colour            | Black, Dark grey, White                                     | Black                 | The colour of the outline or shadow. Greyed out with no edge.                        |
+| Box                    | None, or Black, Grey or White at 25%, 50%, 75% or 100%      | None                  | A box behind each line.                                                              |
+| Band across the screen | Off, or Black or Grey at 25%, 50%, 75% or 100%              | Off                   | A band across the whole screen behind the lines.                                     |
+
+{/* screenshot: tv – Settings › Subtitles › Look with the look tiles and Classic in use */}
+
+<DeviceFrame
+  device="tv"
+  src="/screens/sample-tv.svg"
+  alt="The look tiles, with Classic in use"
+  caption="Choosing a look."
+/>
