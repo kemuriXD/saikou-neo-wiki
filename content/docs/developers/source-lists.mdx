@@ -1,0 +1,96 @@
+---
+title: Source lists
+description: Serve one or more sources from a JSON file that people add with one link.
+---
+
+import { TypeTable } from 'fumadocs-ui/components/type-table';
+
+A source list is a JSON file that names one or more sources. When someone adds
+its link or short code in <SettingPath path="Settings › Sources › Add a source" />,
+the app shows every source in it, and they tick the ones they want.
+
+The template publishes a list with each release, so you only need this page if
+you host sources another way. [Lists of sources](/sources/lists) and
+[Update sources](/sources/updates) show the same thing from the TV.
+
+## Format
+
+The file is a JSON object with a `sources` array:
+
+```json title="source.json"
+{
+  "sources": [
+    {
+      "id": "io.github.yourname.examplesource",
+      "name": "Example source",
+      "version": "1.2.0",
+      "api": 4,
+      "apk": "https://example.com/examplesource.apk",
+      "icon": "https://example.com/examplesource.png"
+    }
+  ]
+}
+```
+
+Each entry has these fields:
+
+<TypeTable
+  type={{
+    id: {
+      type: 'string',
+      required: true,
+      description:
+        "The source's application ID. It has to match the APK's own ID, or the install is refused.",
+    },
+    name: { type: 'string', required: true, description: 'The name shown in the list.' },
+    version: {
+      type: 'string',
+      required: true,
+      description:
+        'The version, such as 1.2.0. Used to tell whether an installed source has an update.',
+    },
+    api: {
+      type: 'number',
+      required: true,
+      description:
+        "The API version the source was built for. Sources this app can't load are shown but can't be picked.",
+    },
+    apk: { type: 'string', required: true, description: 'The link to the signed APK.' },
+    icon: {
+      type: 'string',
+      description:
+        'A link to a square PNG, shown before the source is installed. Up to 256 KB and 1024 pixels a side.',
+    },
+  }}
+/>
+
+The app ignores fields it doesn't know, so a list can carry more without
+breaking older versions of the app.
+
+## Rules the app checks
+
+- Links must use `https`. Plain `http` only works for an address on your own
+  network.
+- The app reads at most 50 entries.
+- An entry is skipped if a required field is missing, its ID isn't a valid
+  package name, its ID appears twice, or its `apk` link fails the checks above.
+- Versions compare part by part as numbers, so `1.10.0` is newer than
+  `1.2.0`. A leading `v` is ignored, and `2.0.0-beta.1` comes before `2.0.0`.
+- The `api` field is only a hint. The APK's manifest has the final say.
+
+A file whose first character is `{` is read as a list. Anything else is read
+as an APK, so one link or short code can point to either.
+
+## Updates
+
+When a source is added from a list, the TV remembers the list's link. It
+checks that link when the app starts, at most every 12 hours, and each time
+you open <SettingPath path="Settings › Sources" />. A source shows an update
+when its list has a newer version built for an API this app supports. Nothing
+installs until someone chooses to update.
+
+A source added from a link to a single APK isn't checked for updates. Keep
+your list's link the same for every release, and point its entries at the
+newest APKs.
+
+A list isn't signed. It's as trusted as the link it came from.

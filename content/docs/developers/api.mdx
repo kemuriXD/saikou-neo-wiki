@@ -1,0 +1,306 @@
+---
+title: Extension API
+description: The interfaces and types a source implements, and where to get them.
+---
+
+import { TypeTable } from 'fumadocs-ui/components/type-table';
+
+The extension API is a small Kotlin library. It's in the package
+`ani.saikou.neo.extension.api` and has no dependencies besides the Kotlin
+standard library. This page covers API version 4.
+
+## Add it to your build
+
+The API is on Maven Central as
+`io.github.kemurixd:saikou-neo-extension-api`. Its version is the API version,
+a single number. Saikou Neo provides the API when it loads your source, so use
+`compileOnly` and don't bundle it.
+
+```kotlin tab="Kotlin DSL" title="build.gradle.kts"
+dependencies {
+    compileOnly("io.github.kemurixd:saikou-neo-extension-api:4")
+}
+```
+
+```groovy tab="Groovy" title="build.gradle"
+dependencies {
+    compileOnly 'io.github.kemurixd:saikou-neo-extension-api:4'
+}
+```
+
+```toml tab="Version catalog" title="gradle/libs.versions.toml"
+[libraries]
+saikou-neo-extension-api = { module = "io.github.kemurixd:saikou-neo-extension-api", version = "4" }
+```
+
+Add `mavenCentral()` to your repositories. Kotlin 2.1 or newer can build
+against the API, including the Kotlin built into the Android Gradle plugin.
+The app also provides the Kotlin standard library, so the template sets
+`kotlin.stdlib.default.dependency=false` and adds it as `compileOnly` too.
+
+For tests, add the API again with `testImplementation`, so it's there when
+the tests run.
+
+## An example source
+
+This source checks that the episode's page exists on its site, offers one
+server, and returns two qualities with English subtitles.
+
+```kotlin title="ExampleSource.kt"
+package com.example.source
+
+import ani.saikou.neo.extension.api.Edition
+import ani.saikou.neo.extension.api.Episode
+import ani.saikou.neo.extension.api.HostRequest
+import ani.saikou.neo.extension.api.HostResponse
+import ani.saikou.neo.extension.api.HostServices
+import ani.saikou.neo.extension.api.Quality
+import ani.saikou.neo.extension.api.Server
+import ani.saikou.neo.extension.api.SourceException
+import ani.saikou.neo.extension.api.SourceExtension
+import ani.saikou.neo.extension.api.Stream
+import ani.saikou.neo.extension.api.StreamFormat
+import ani.saikou.neo.extension.api.SubtitleFormat
+import ani.saikou.neo.extension.api.SubtitleTrack
+
+class ExampleSource : SourceExtension {
+    override val siteUrl: String = "https://example.com/"
+
+    private lateinit var host: HostServices
+
+    override fun attach(host: HostServices) {
+        this.host = host
+    }
+
+    override suspend fun servers(episode: Episode): List<Server> {
+        val page = "${siteUrl}anime/${episode.anime.ids.anilist}/${episode.number}"
+        val response = host.http(HostRequest(page))
+        if (response.status == 404) return emptyList()
+        failOnError(response)
+        return listOf(
+            Server(
+                id = page,
+                name = "Example",
+                edition = Edition.Sub,
+                runtime = null,
+                qualities = listOf(1080, 720),
+            ),
+        )
+    }
+
+    override suspend fun stream(server: Server): Stream {
+        failOnError(host.http(HostRequest(server.id)))
+        return Stream(
+            qualities = listOf(
+                Quality(height = 1080, url = "${server.id}/1080.m3u8", format = StreamFormat.Hls),
+                Quality(height = 720, url = "${server.id}/720.m3u8", format = StreamFormat.Hls),
+            ),
+            subtitles = listOf(
+                SubtitleTrack(
+                    url = "${server.id}/en.vtt",
+                    language = "en",
+                    label = "English",
+                    format = SubtitleFormat.Vtt,
+                ),
+            ),
+            headers = mapOf("Referer" to siteUrl),
+        )
+    }
+
+    private fun failOnError(response: HostResponse) {
+        when {
+            response.status == 403 -> throw SourceException.Blocked()
+            response.status == 404 -> throw SourceException.NotFound()
+            response.status == 429 -> throw SourceException.RateLimited()
+            response.status >= 500 -> throw SourceException.SourceDown()
+        }
+    }
+}
+```
+
+## SourceExtension
+
+The interface your source's class implements. The app calls it off the main
+thread. Calls can take a while, so check for cancellation rather than timing
+out early.
+
+<TypeTable
+  type={{
+    siteUrl: {
+      type: 'String?',
+      default: 'null',
+      description:
+        "Your site's address. Settings › Sources requests it when someone checks whether the source works. Leave it null if the source has no one site.",
+    },
+    attach: {
+      type: '(host: HostServices) -> Unit',
+      description:
+        "Hands the source the app's HostServices. Called once, before servers or stream. Ignore it if you don't need it.",
+    },
+    servers: {
+      type: 'suspend (episode: Episode) -> List<Server>',
+      required: true,
+      description:
+        "The servers that have the episode. An empty list means the source doesn't have it.",
+    },
+    stream: {
+      type: 'suspend (server: Server) -> Stream',
+      required: true,
+      description: 'The stream for one of the servers from servers.',
+    },
+    refresh: {
+      type: 'suspend (server: Server, expired: Stream) -> Stream',
+      default: 'stream(server)',
+      description:
+        'A fresh stream after a link stopped working. The app keeps the position and quality, so this only needs new links.',
+    },
+  }}
+/>
+
+## Episode
+
+What the app's catalogue picked. `Episode` has the `anime` and its `number`,
+as AniList numbers it. Episode 0 is a prologue.
+
+<TypeTable
+  type={{
+    'anime.ids': {
+      type: 'AnimeIds',
+      description: 'anilist is always set. mal, anidb and kitsu are null when unknown.',
+    },
+    'anime.titles': {
+      type: 'AnimeTitles',
+      description:
+        'romaji is always set. english and native may be null, and synonyms may be empty.',
+    },
+    'anime.season': {
+      type: 'Season?',
+      description: 'The season it started airing: Winter, Spring, Summer or Fall.',
+    },
+    'anime.year': { type: 'Int?', description: 'The year it started airing.' },
+    number: { type: 'Int', description: 'The episode number. Never negative.' },
+  }}
+/>
+
+## Server
+
+One place the episode can be played from.
+
+<TypeTable
+  type={{
+    id: {
+      type: 'String',
+      required: true,
+      description: 'Only your source reads this. Put in whatever stream needs, such as a link.',
+    },
+    name: { type: 'String', required: true, description: 'Shown in the server list.' },
+    edition: {
+      type: 'Edition',
+      required: true,
+      description: 'Sub (separate subtitles), Dub, or HardSub (subtitles burned into the video).',
+    },
+    runtime: {
+      type: 'Duration?',
+      required: true,
+      description: 'How long the video runs, if known. Servers can have different cuts.',
+    },
+    qualities: {
+      type: 'List<Int>',
+      required: true,
+      description:
+        'The video heights shown next to the name. Only fill it in when the site lists them with its servers. Otherwise pass an empty list.',
+    },
+  }}
+/>
+
+## Stream
+
+What the player needs to play one server's episode.
+
+<TypeTable
+  type={{
+    qualities: {
+      type: 'List<Quality>',
+      required: true,
+      description:
+        "Every quality on its own, so the viewer can pick one. There's no Auto. Needs at least one.",
+    },
+    audioTracks: {
+      type: 'List<AudioTrack>',
+      default: 'emptyList()',
+      description: 'Audio served apart from the video.',
+    },
+    subtitles: {
+      type: 'List<SubtitleTrack>',
+      default: 'emptyList()',
+      description: 'Subtitles served apart from the video, in Vtt, Srt or Ass format.',
+    },
+    headers: {
+      type: 'Map<String, String>',
+      default: 'emptyMap()',
+      description:
+        'Sent with every playlist, segment, key and subtitle request, whichever host it goes to. Only put in what all of them may see.',
+    },
+    mediaLoader: {
+      type: 'MediaLoader?',
+      default: 'null',
+      description:
+        "Set this to fetch the media yourself when plain HTTP with headers isn't enough.",
+    },
+  }}
+/>
+
+Each `Quality` has a `height` in pixels, a `url`, a `format` (`Hls`, `Dash`
+or `Progressive`) and an optional `bitrate`. Media links must use `http` or
+`https`.
+
+## Errors
+
+When something goes wrong, throw a `SourceException`, so the app can tell
+people why. Anything else a source throws counts as `SourceDown`.
+
+<TypeTable
+  type={{
+    Blocked: {
+      type: 'SourceException',
+      description: 'The site refused the request, such as with a captcha or a region block.',
+    },
+    RateLimited: {
+      type: 'SourceException',
+      description: 'Too many requests. Pass retryAfter if the site said when to try again.',
+    },
+    SourceDown: { type: 'SourceException', description: "The site isn't working right now." },
+    LinkExpired: {
+      type: 'SourceException',
+      description:
+        'A link stopped working. The app calls refresh and carries on from the same spot.',
+    },
+    NotFound: {
+      type: 'SourceException',
+      description: "The site doesn't have this anime or episode.",
+    },
+  }}
+/>
+
+## HostServices
+
+What the app gives your source through `attach`. Use it instead of your own
+HTTP client where you can. It shares one cookie jar, a fixed User-Agent and
+Cloudflare clearance with every source and with the player.
+
+<TypeTable
+  type={{
+    http: {
+      type: 'suspend (request: HostRequest) -> HostResponse',
+      description: "Makes a GET or POST request over the app's HTTP client.",
+    },
+    extract: {
+      type: 'suspend (request: ExtractionRequest) -> ExtractionResult',
+      description:
+        'Opens an embed page in an offscreen WebView, lets its player run, and reads back the first request that matches a pattern such as *.m3u8, or the value of a script.',
+    },
+  }}
+/>
+
+`extract` throws `SourceDown` when the page won't load or the wait runs out,
+and `Blocked` when a challenge needs a person.

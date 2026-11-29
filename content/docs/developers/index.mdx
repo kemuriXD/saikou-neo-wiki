@@ -1,0 +1,55 @@
+---
+title: Build a source
+description: How sources work and what you need to make one.
+---
+
+Saikou Neo ships with no sources. A source is a small Android app (an APK)
+that people add in <SettingPath path="Settings › Sources › Add a source" />.
+It tells Saikou Neo where an episode can be played. [Add a source](/sources/add)
+shows how people add one.
+
+## What a source does
+
+A source only handles playback. Saikou Neo's own catalogue picks the anime and
+the episode. Then it asks each source two things:
+
+1. Which servers have this episode? The source gets the anime's IDs,
+   titles, season, year and the episode number. Finding the episode on its own
+   site is up to the source.
+2. What's the stream for this server? The source returns the video links,
+   with every quality, any separate audio or subtitles, and the headers the
+   player should send.
+
+A source doesn't search, list anime or show screens of its own.
+
+## How the app loads it
+
+The app loads a source's code into its own process, so a source runs with the
+same permissions as the app. People should only add sources they trust (see
+[Staying safe](/sources/safety)). That's
+also why a source's licence has to fit with the app's. See
+[Licence](/developers/licence).
+
+Before loading any code, the app reads two values from the source's manifest:
+the API version it was built for and the class that holds its code. See
+[Manifest](/developers/manifest).
+
+## Where to start
+
+<Cards>
+  <Card title="Use the template" href="/developers/template">
+    Copy the template, write two functions and release it from GitHub Actions.
+  </Card>
+  <Card title="Extension API" href="/developers/api">
+    The interfaces and types a source uses, from Maven Central.
+  </Card>
+  <Card title="Manifest" href="/developers/manifest">
+    The two meta-data values the app reads first.
+  </Card>
+  <Card title="Source lists" href="/developers/source-lists">
+    Serve one or more sources from a JSON file.
+  </Card>
+</Cards>
+
+Only publish sources you have the right to share. Read the app's
+[disclaimer](https://github.com/kemuriXD/saikou-neo/blob/main/DISCLAIMER.md).
