@@ -17,24 +17,34 @@ list in step.
 
 ## Remote and Key
 
-Press <Key name="ok" /> to play, or <Key name="back" /> to go back.
-
-<Key name="hold-ok" /> opens more options, and <Key name="play-pause" /> pauses.
-
-To open the first row, press <Remote keys="down down ok" />.
-
-The D-pad: <Key name="up" /> <Key name="down" /> <Key name="left" /> <Key name="right" />
+`Key` shows one remote button inside a sentence. Press <Key name="ok" /> to play, or <Key name="back" /> to go back.
+To open the first row, press <Key name="down" /> <Key name="down" /> <Key name="ok" />.
 
 ```mdx
 <Key name="ok" />
-<Remote keys="down down ok" />
 ```
 
 Keys: `up`, `down`, `left`, `right`, `ok`, `hold-ok`, `back` and `play-pause`.
 
+`Remote` is a legend of the buttons a TV page uses. With no `keys` it shows
+every row:
+
+<Remote />
+
+Pick rows with `keys`, from `dpad`, `ok`, `hold-ok`, `back` and `play-pause`:
+
+<Remote keys="dpad ok back" />
+
+```mdx
+<Remote />
+<Remote keys="dpad ok back" />
+```
+
 ## Planned
 
 Downloads <Planned /> are on the list.
+
+Hover, focus or tap the badge to see its note.
 
 Sync with a second list service <Planned>Planned. Not built yet.</Planned>
 

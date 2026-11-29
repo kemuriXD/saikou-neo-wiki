@@ -1,5 +1,4 @@
-import { ChevronRight } from 'lucide-react';
-import { Fragment } from 'react';
+import { SlidersHorizontal } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { settingSteps } from '@/lib/doc-components';
 
@@ -9,29 +8,33 @@ type SettingPathProps = {
   className?: string;
 };
 
-// A settings path, shown inline as a small breadcrumb. Screen readers hear the
-// steps with "then" between them instead of the chevrons.
+// An on-screen menu path as a small inline breadcrumb. The last step is the
+// setting itself. It sits inside paragraphs, where <nav> and <ol> aren't
+// allowed, so spans carry the navigation and list roles instead.
 export function SettingPath({ path, className }: SettingPathProps) {
   const steps = settingSteps(path);
 
   return (
     <span
+      role="navigation"
+      aria-label="Setting path"
       className={cn(
-        'not-prose inline-flex flex-wrap items-center gap-x-1 gap-y-0.5 rounded-md border bg-fd-muted px-1.5 py-0.5 align-baseline text-[0.875em] leading-snug font-medium text-fd-foreground',
+        'not-prose inline-flex items-center gap-1.5 rounded-md border bg-fd-muted px-2 py-[3px] align-middle text-sm leading-5 font-medium tracking-[-0.005em] text-fd-muted-foreground',
         className,
       )}
     >
-      {steps.map((step, i) => (
-        <Fragment key={i}>
-          {i > 0 && (
-            <>
-              <ChevronRight aria-hidden className="size-3.5 shrink-0 text-fd-muted-foreground" />
-              <span className="sr-only"> then </span>
-            </>
-          )}
-          <span className={i === steps.length - 1 ? 'text-fd-primary' : undefined}>{step}</span>
-        </Fragment>
-      ))}
+      <SlidersHorizontal aria-hidden className="size-3.5 shrink-0" strokeWidth={2.15} />
+      <span role="list" className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-1">
+        {steps.map((step, i) => {
+          const last = i === steps.length - 1;
+          return (
+            <span key={i} role="listitem" className="inline-flex items-center gap-1.5">
+              {i > 0 && <span aria-hidden>›</span>}
+              <span className={last ? 'font-semibold text-fd-foreground' : undefined}>{step}</span>
+            </span>
+          );
+        })}
+      </span>
     </span>
   );
 }

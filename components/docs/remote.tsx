@@ -1,26 +1,26 @@
-import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChevronUp,
-  Undo2,
-  type LucideIcon,
-} from 'lucide-react';
-import { Fragment, type SVGProps } from 'react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Undo2 } from 'lucide-react';
+import type { SVGProps } from 'react';
 import { cn } from '@/lib/cn';
-import { keysLabel, parseKeys, remoteKeys, type RemoteKey } from '@/lib/doc-components';
+import { parseKey, parseRows, remoteKeys, remoteRows, type RemoteKey } from '@/lib/doc-components';
 
+// Play and pause side by side. Lucide has no single icon for it.
 function PlayPause(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M3 5.5v13a.5.5 0 0 0 .77.42l9.5-6.5a.5.5 0 0 0 0-.84l-9.5-6.5A.5.5 0 0 0 3 5.5Z" />
-      <rect x="15" y="5" width="2.5" height="14" rx="0.75" />
-      <rect x="19.5" y="5" width="2.5" height="14" rx="0.75" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M3 5v14l8-7z" />
+      <path d="M16 5v14M21 5v14" />
     </svg>
   );
 }
 
-const icons: Partial<Record<RemoteKey, LucideIcon | typeof PlayPause>> = {
+const icons: Partial<Record<RemoteKey, typeof Undo2 | typeof PlayPause>> = {
   up: ChevronUp,
   down: ChevronDown,
   left: ChevronLeft,
@@ -35,32 +35,24 @@ type KeyProps = {
   className?: string;
 };
 
-// One remote button, shown as a keycap. The icon is hidden from screen readers,
-// which read the button's name instead.
+// One remote button, drawn as a keycap. Icon keys keep their name for screen
+// readers in hidden text.
 export function Key({ name, className }: KeyProps) {
-  const [key] = parseKeys(name);
+  const key = parseKey(name);
   const Icon = icons[key];
-  const hold = key === 'hold-ok';
 
   return (
     <kbd
       className={cn(
-        'not-prose inline-flex h-[1.6em] min-w-[1.6em] items-center justify-center gap-1 rounded-md border border-b-2 border-fd-input bg-fd-card px-1.5 align-middle font-sans text-[0.8125em] leading-none font-semibold text-fd-foreground',
+        'not-prose inline-flex min-h-7 min-w-7 shrink-0 items-center justify-center rounded-md border border-b-2 border-fd-input bg-fd-secondary align-middle font-sans text-xs leading-4 font-medium text-fd-secondary-foreground',
+        Icon ? 'size-7' : 'px-2 py-1',
         className,
       )}
     >
       {Icon ? (
         <>
-          <Icon aria-hidden className="size-[1.1em]" strokeWidth={2.25} />
+          <Icon aria-hidden className="size-3.5" strokeWidth={2.5} />
           <span className="sr-only">{remoteKeys[key]}</span>
-        </>
-      ) : hold ? (
-        <>
-          <span aria-hidden className="font-medium text-fd-muted-foreground">
-            Hold
-          </span>
-          <span aria-hidden>OK</span>
-          <span className="sr-only">Hold OK</span>
         </>
       ) : (
         remoteKeys[key]
@@ -70,29 +62,34 @@ export function Key({ name, className }: KeyProps) {
 }
 
 type RemoteProps = {
-  /** Keys pressed in order, split by spaces or commas, such as "down down ok". */
-  keys: string;
+  /** Rows to show, such as "dpad ok back". Leave it out to show them all. */
+  keys?: string;
   className?: string;
 };
 
-// A run of remote presses, such as Down, Down, OK.
+// A legend of the remote buttons a TV page uses: dpad, ok, hold-ok, back and
+// play-pause.
 export function Remote({ keys, className }: RemoteProps) {
-  const list = parseKeys(keys);
+  const rows = parseRows(keys);
 
   return (
-    <span
-      role="group"
-      aria-label={`Remote: ${keysLabel(list)}`}
-      className={cn('not-prose inline-flex flex-wrap items-center gap-1 align-middle', className)}
+    <dl
+      aria-label="Remote buttons"
+      className={cn(
+        'not-prose my-6 flex w-full max-w-[400px] flex-col overflow-hidden rounded-[10px] border bg-fd-card text-sm leading-[21px] text-fd-card-foreground',
+        className,
+      )}
     >
-      {list.map((key, i) => (
-        <Fragment key={i}>
-          {i > 0 && (
-            <ChevronRight aria-hidden className="size-3 shrink-0 text-fd-muted-foreground" />
-          )}
-          <Key name={key} />
-        </Fragment>
+      {rows.map((row) => (
+        <div key={row} className="flex items-center gap-4 border-t px-4 py-2.5 first:border-t-0">
+          <dt className="flex w-[120px] shrink-0 items-center gap-1">
+            {remoteRows[row].keys.map((key) => (
+              <Key key={key} name={key} />
+            ))}
+          </dt>
+          <dd className="min-w-0 flex-1">{remoteRows[row].action}</dd>
+        </div>
       ))}
-    </span>
+    </dl>
   );
 }
