@@ -9,11 +9,13 @@ import { geistFontUrl } from '@/lib/fonts.generated';
 import { baseOptions } from '@/lib/layout.shared';
 import { source } from '@/lib/source';
 import { withBase } from '@/lib/base-path.mjs';
+import { siteUrl } from '@/lib/links';
 
 export const metadata: Metadata = {
   title: { default: 'Saikou Neo help', template: '%s · Saikou Neo help' },
   description: 'Help and guides for Saikou Neo.',
-  // Metadata URLs don't get Next's basePath.
+  // Makes metadata URLs full saikou.tv addresses. They don't get Next's basePath.
+  metadataBase: new URL(siteUrl),
   icons: {
     icon: [
       { url: withBase('/brand/favicon.svg'), type: 'image/svg+xml' },

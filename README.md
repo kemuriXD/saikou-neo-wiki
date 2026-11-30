@@ -1,6 +1,6 @@
 # Saikou Neo wiki
 
-The help and guide site for Saikou Neo, an anime app for Android TV and Fire TV. It is built with Fumadocs and will live at saikou.tv/wiki.
+The help and guide site for Saikou Neo, an anime app for Android TV and Fire TV. It is built with Fumadocs and lives at [saikou.tv/wiki](https://saikou.tv/wiki).
 
 ## Run it locally
 
@@ -11,7 +11,7 @@ npm run dev
 
 ## Deploy
 
-The site runs on a Cloudflare Worker that serves the built files in `dist/`. Workers Builds deploys it: each merge to `main` builds the site and runs `wrangler deploy`. Other branches are not deployed, so check a change locally before merging. Run `npm run dev` and open `http://localhost:3000/wiki`.
+The site runs on a Cloudflare Worker that serves the built files in `dist/`. Workers Builds deploys it: each merge to `main` builds the site and runs `wrangler deploy`. Other branches are not deployed, so check a change locally before merging. The Worker has two routes on saikou.tv, `/wiki` and `/wiki/*`, set in `wrangler.jsonc`. The main site serves everything else on the domain. Run `npm run dev` and open `http://localhost:3000/wiki`.
 
 To deploy by hand, sign in with `npx wrangler login`, then run:
 

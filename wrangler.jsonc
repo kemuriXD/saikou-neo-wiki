@@ -33,7 +33,14 @@
     "bindings": [{ "name": "ASK_BUDGET", "class_name": "AskBudget" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AskBudget"] }],
-  // workers.dev only, with no preview URLs. The saikou.tv routes come with go live.
+  // The main site owns the rest of saikou.tv. Two routes rather than saikou.tv/wiki*,
+  // which would also take addresses like /wikifoo from it.
+  "routes": [
+    { "pattern": "saikou.tv/wiki", "zone_name": "saikou.tv" },
+    { "pattern": "saikou.tv/wiki/*", "zone_name": "saikou.tv" }
+  ],
+  // workers.dev stays on for checking a deploy, with no preview URLs. Pages point
+  // search engines at saikou.tv/wiki with a canonical link.
   "workers_dev": true,
   "preview_urls": false,
   "observability": {
