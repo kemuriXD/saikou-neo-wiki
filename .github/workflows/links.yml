@@ -33,7 +33,7 @@ jobs:
       # Every page links to the same few github.com files, so too many requests
       # at once get 503s. Lychee then reuses that error for every page. Fewer
       # requests per host, a pause between them and slower retries keep a busy
-      # site from failing the run.
+      # site from failing the run. gnu.org turns away link checkers, so it's skipped.
       - name: Check links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
@@ -48,4 +48,5 @@ jobs:
             --exclude '^https://saikou\.tv/(stable|beta|alpha)$'
             --exclude '^https://example\.com'
             --exclude '^https://(chatgpt\.com|claude\.ai)/'
+            --exclude '^https://www\.gnu\.org/'
             'dist/**/*.html'
