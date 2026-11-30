@@ -40,6 +40,9 @@ export async function generateMetadata(props: PageProps<'/[[...slug]]'>): Promis
     title: page.data.title,
     description: page.data.description,
     // Metadata URLs don't get Next's basePath.
-    alternates: { types: { 'text/markdown': withBase(markdownUrl(page.url)) } },
+    alternates: {
+      canonical: withBase(page.url),
+      types: { 'text/markdown': withBase(markdownUrl(page.url)) },
+    },
   };
 }
