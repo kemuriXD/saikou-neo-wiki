@@ -32,7 +32,8 @@ jobs:
       # The saikou.tv download links go live with the first release.
       # Every page links to the same few github.com files, so too many requests
       # at once get 503s. Lychee then reuses that error for every page. Fewer
-      # requests per host and slower retries keep a busy site from failing the run.
+      # requests per host, a pause between them and slower retries keep a busy
+      # site from failing the run.
       - name: Check links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
@@ -40,6 +41,7 @@ jobs:
             --root-dir ${{ github.workspace }}/dist
             --fallback-extensions html
             --host-concurrency 2
+            --host-request-interval 1s
             --max-retries 5
             --retry-wait-time 10
             --timeout 30
