@@ -1,7 +1,15 @@
 # Response headers for the Worker's static assets. Copied to dist/ by the build.
 
 # Every page: no framing by other sites, no MIME sniffing, and only the origin
-# goes to other sites in the Referer header.
+# goes to other sites in the Referer header. /wiki/* doesn't match the home page
+# at /wiki, so it gets the same rules on its own.
+/wiki
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
 /wiki/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
