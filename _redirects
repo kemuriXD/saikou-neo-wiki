@@ -1,2 +1,5 @@
 # The help site lives under /wiki. The bare host sends readers there.
 / /wiki 302
+
+# Pages that were removed send readers to the closest page that still exists.
+/wiki/settings/display /wiki/settings 301
