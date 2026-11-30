@@ -11,7 +11,9 @@ npm run dev
 
 ## Deploy
 
-The site runs on a Cloudflare Worker that serves the built files in `dist/`. Workers Builds deploys it: each merge to `main` builds the site and runs `wrangler deploy`. Other branches are not deployed, so check a change locally before merging. The Worker has two routes on saikou.tv, `/wiki` and `/wiki/*`, set in `wrangler.jsonc`. The main site serves everything else on the domain. Run `npm run dev` and open `http://localhost:3000/wiki`.
+The site runs on a Cloudflare Worker that serves the built files in `dist/`. Workers Builds deploys it: each merge to `main` builds the site and runs `wrangler deploy`. Other branches are not deployed, so check a change locally before merging. The Worker has two routes on saikou.tv, `/wiki` and `/wiki/*`, set in `wrangler.jsonc`. The main site serves everything else on the domain.
+
+Cloudflare matches routes against the whole address, query string included, so the `/wiki` route misses links like `/wiki?utm_source=x`. A redirect rule on the saikou.tv zone, set in the Cloudflare dashboard under Rules, sends `/wiki` with any query string to plain `/wiki` with a 301. Pages under `/wiki/` don't need it. Run `npm run dev` and open `http://localhost:3000/wiki`.
 
 To deploy by hand, sign in with `npx wrangler login`, then run:
 
