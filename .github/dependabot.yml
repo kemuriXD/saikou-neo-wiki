@@ -65,3 +65,11 @@ updates:
       - dependency-name: "@types/node"
         update-types:
           - version-update:semver-major
+      # fumadocs-ui is an alias of @fumadocs/base-ui and needs the exact same
+      # version of fumadocs-core. Dependabot only updates fumadocs-core, so
+      # update the two together by hand.
+      - dependency-name: fumadocs-core
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
