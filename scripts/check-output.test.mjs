@@ -34,11 +34,15 @@ const markdown = {
   'wiki/llms-full.txt': '# Pages',
   'wiki/index.md': '# Home',
 };
+const searchIndex = (...contents) =>
+  JSON.stringify({
+    docs: { docs: Object.fromEntries(contents.map((content, i) => [i, { url: '/x', content }])) },
+  });
 const required = {
   _headers: '',
   _redirects: '',
   ...markdown,
-  'wiki/api/search': '{}',
+  'wiki/api/search': searchIndex('Welcome'),
   'wiki/api/ask-context': '[]',
   'wiki/404.html': '<p>Not found</p>',
   ...fonts,
@@ -124,7 +128,7 @@ test('reports a missing 404 page', () => {
       ...fonts,
       ...markdown,
       'wiki/index.html': '',
-      'wiki/api/search': '{}',
+      'wiki/api/search': searchIndex('Welcome'),
       'wiki/api/ask-context': '[]',
     },
     (dir) => {
@@ -138,7 +142,7 @@ test('reports a missing headers file', () => {
     ...fonts,
     ...markdown,
     'wiki/index.html': '',
-    'wiki/api/search': '{}',
+    'wiki/api/search': searchIndex('Welcome'),
     'wiki/api/ask-context': '[]',
     'wiki/404.html': '',
     _redirects: '',
@@ -207,5 +211,28 @@ test('reports missing Markdown files', () => {
 test('flags a Markdown folder that was not moved up', () => {
   withFixture({ ...required, 'wiki/index.html': '', 'wiki/md/index.md': '' }, (dir) => {
     assert.deepEqual(checkOutput(dir), ['leftover output: wiki/md']);
+  });
+});
+
+test('flags component markup in the search index', () => {
+  const search = searchIndex('Open <SettingPath path="Settings" />.', '<Step>Pick one.</Step>');
+  const files = { ...required, 'wiki/index.html': '', 'wiki/api/search': search };
+  withFixture(files, (dir) => {
+    const problems = checkOutput(dir);
+    assert.equal(problems.length, 2);
+    assert.match(problems[0], /component markup in search: \/x: Open <SettingPath/);
+  });
+});
+
+test('allows types and tags in code in the search index', () => {
+  const search = searchIndex('Return a `List<Server>` from the `<Application>` class.');
+  const files = { ...required, 'wiki/index.html': '', 'wiki/api/search': search };
+  withFixture(files, (dir) => assert.deepEqual(checkOutput(dir), []));
+});
+
+test('flags a search index with no entries', () => {
+  const files = { ...required, 'wiki/index.html': '', 'wiki/api/search': '{}' };
+  withFixture(files, (dir) => {
+    assert.deepEqual(checkOutput(dir), ['no entries in the search index: wiki/api/search']);
   });
 });
