@@ -1,5 +1,6 @@
 // Checks the static build before it ships. The site is served under /wiki,
-// so any root link outside it would break, and search needs its index file.
+// so any root link outside it would break, and search needs its index file,
+// with plain text in it.
 // The Markdown copies of the pages are built under /wiki/md and moved up.
 // The chat reads the page text file. The _headers file gives these
 // extensionless files a JSON type.
@@ -33,6 +34,17 @@ function htmlFiles(dir) {
     .map((entry) => join(entry.parentPath, entry.name));
 }
 
+// The search index entries that still hold a component's tag. Code can hold
+// types such as List<Server>, so it's left out.
+function searchProblems(file, path) {
+  const index = JSON.parse(readFileSync(file, 'utf8'));
+  const entries = Object.values(index.docs?.docs ?? {});
+  if (!entries.length) return [`no entries in the search index: ${path}`];
+  return entries
+    .filter(({ content }) => /<\/?[A-Z]/.test(content.replace(/(`+).*?\1/gs, '')))
+    .map(({ url, content }) => `component markup in search: ${url}: ${content.slice(0, 80)}`);
+}
+
 function outsideBase(url) {
   if (!url.startsWith('/') || url.startsWith('//')) return false;
   return !(url === BASE || [`${BASE}/`, `${BASE}?`, `${BASE}#`].some((p) => url.startsWith(p)));
@@ -44,6 +56,8 @@ export function checkOutput(dir) {
   for (const [label, path] of REQUIRED) {
     if (!existsSync(join(dir, path))) problems.push(`missing ${label}: ${path}`);
   }
+  const search = 'wiki/api/search';
+  if (existsSync(join(dir, search))) problems.push(...searchProblems(join(dir, search), search));
   const wiki = join(dir, 'wiki');
   if (existsSync(wiki)) {
     for (const name of readdirSync(wiki).sort()) {
