@@ -11,7 +11,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/copy-fonts.mjs",
     "build": "next build && node scripts/move-output.mjs && node scripts/check-output.mjs dist",
-    "postinstall": "fumadocs-mdx && node scripts/copy-fonts.mjs",
+    "postinstall": "node scripts/copy-fonts.mjs",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write . --ignore-path .gitignore --ignore-path .git/info/exclude --ignore-path .prettierignore",
