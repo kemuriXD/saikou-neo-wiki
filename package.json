@@ -21,7 +21,7 @@
     "preview": "npm run build && wrangler dev"
   },
   "dependencies": {
-    "@ai-sdk/react": "^4.0.212",
+    "@ai-sdk/react": "^4.0.216",
     "@base-ui/react": "^1.10.0",
     "@fontsource-variable/geist": "5.3.1",
     "@fontsource/geist-mono": "5.3.1",
@@ -31,14 +31,14 @@
     "fumadocs-core": "16.20.5",
     "fumadocs-mdx": "16.1.6",
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.20.5",
-    "lucide-react": "^1.94.0",
+    "lucide-react": "^1.96.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remark": "^15.0.1",
     "remark-gfm": "^4.0.1",
     "remark-rehype": "^11.1.2",
-    "remend": "^1.5.2"
+    "remend": "^1.5.3"
   },
   "devDependencies": {
     "@lhci/cli": "0.18.0",
@@ -53,6 +53,6 @@
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "wrangler": "^4.176.1"
+    "wrangler": "^4.177.0"
   }
 }
